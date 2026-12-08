@@ -1,0 +1,235 @@
+/* ===== v3.8.0 · 小岸的消息 =====
+   只作用于 #/pet/messages。开关控件复用 float.css 的 .fl-switch，别再写一份。
+   深色一律 html[data-theme="dark"]。 */
+
+/* tab 上的未读点，挂在「消息」那个 tab 里 */
+.pet-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #d4574a;
+  vertical-align: middle;
+}
+
+html[data-theme="dark"] .pet-dot {
+  background: #e0736a;
+}
+
+/* 状态条：今天发不发、什么时候发 */
+.pm-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #eee7d8);
+  font-size: 12px;
+}
+
+html[data-theme="dark"] .pm-status {
+  background: #221f27;
+  border-color: #35313c;
+}
+
+.pm-st-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9b1a4;
+  flex: 0 0 auto;
+}
+
+.pm-status.on .pm-st-dot {
+  background: #6fae7c;
+  box-shadow: 0 0 0 3px rgba(111, 174, 124, .17);
+}
+
+.pm-status b {
+  color: var(--ink, #211f1b);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .pm-status b {
+  color: #ece6db;
+}
+
+.pm-st-txt {
+  margin-left: auto;
+  color: var(--ink-3, #8a8175);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="dark"] .pm-st-txt {
+  color: #9b9488;
+}
+
+/* 消息流 */
+.pm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px 0 6px;
+}
+
+.pm-msg {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.pm-av {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #f3c9a6, #e0a07c);
+  color: #4a3524;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+html[data-theme="dark"] .pm-av {
+  background: linear-gradient(150deg, #d98ba0, #b96a85);
+  color: #2a1d24;
+}
+
+.pm-body {
+  min-width: 0;
+  max-width: 78%;
+}
+
+.pm-bub {
+  padding: 10px 13px;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #eee7d8);
+  color: var(--ink, #211f1b);
+  font-size: 13.5px;
+  line-height: 1.62;
+  word-break: break-word;
+}
+
+html[data-theme="dark"] .pm-bub {
+  background: #262230;
+  border-color: #3a3542;
+  color: #e8e2d7;
+}
+
+/* 当时没弹出来的那几条，压淡一点，别跟正常消息抢注意力 */
+.pm-msg.pm-missed .pm-bub {
+  opacity: .62;
+}
+
+.pm-time {
+  margin-top: 5px;
+  font-size: 10.5px;
+  color: var(--ink-3, #8a8175);
+}
+
+html[data-theme="dark"] .pm-time {
+  color: #8e8878;
+}
+
+.pm-empty {
+  padding: 34px 18px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3, #8a8175);
+  border: 1px dashed var(--line, #e3dccd);
+  border-radius: 14px;
+}
+
+html[data-theme="dark"] .pm-empty {
+  color: #9b9488;
+  border-color: #3a3641;
+}
+
+/* 设置区 */
+.pm-set {
+  margin-top: 20px;
+  padding: 14px 15px 15px;
+  border-radius: 16px;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #eee7d8);
+}
+
+html[data-theme="dark"] .pm-set {
+  background: #221f27;
+  border-color: #35313c;
+}
+
+.pm-set-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.pm-set-row + .pm-set-row {
+  border-top: 1px solid var(--line, #f0eade);
+}
+
+html[data-theme="dark"] .pm-set-row + .pm-set-row {
+  border-top-color: #2e2a36;
+}
+
+.pm-k {
+  font-size: 12.5px;
+  color: var(--ink-2, #6b6357);
+  flex: 0 0 44px;
+}
+
+html[data-theme="dark"] .pm-k {
+  color: #b7afa2;
+}
+
+.pm-time {
+  margin-left: auto;
+  width: 116px;
+  min-height: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-note {
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-3, #8a8175);
+}
+
+html[data-theme="dark"] .pm-note {
+  color: #9b9488;
+}
+
+.pm-clear {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 40px;
+  font-size: 12.5px;
+  background: transparent;
+  border: 1px dashed var(--line, #ddd5c6);
+  color: var(--ink-3, #8a8175);
+}
+
+html[data-theme="dark"] .pm-clear {
+  border-color: #3a3641;
+  color: #9b9488;
+}
+
+@media (max-width: 420px) {
+  .pm-body {
+    max-width: 82%;
+  }
+  .pm-bub {
+    font-size: 13px;
+  }
+}

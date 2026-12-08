@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="app-version" content="3.13.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151318" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="升本工坊">
+<title>升本工坊 · 四川专升本三科备考台</title>
+<meta name="description" content="四川专升本：计算机基础、高等数学、大学英语三科考点、公式翻卡、错题本、专注计时与自测，数据存在本机浏览器。">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<!-- KaTeX 改本地托管（v2.2.0）：原来是 jsdelivr CDN，断网后 app.js 里
+     renderMath() 会因为缺少 renderMathInElement 直接 return，高数整页公式退化成 $x^2$ 原文。 -->
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=49">
+<script src="assets/katex/katex.min.js?v=49"></script>
+<script src="assets/katex/auto-render.min.js?v=49"></script>
+<link rel="stylesheet" href="css/style.css?v=49">
+<link rel="stylesheet" href="css/app-mobile.css?v=49">
+<link rel="stylesheet" href="css/v23.css?v=49">
+<link rel="stylesheet" href="css/v25.css?v=49">
+<link rel="stylesheet" href="css/v30.css?v=49">
+<link rel="stylesheet" href="css/pet.css?v=49">
+<link rel="stylesheet" href="css/pet2.css?v=49">
+<link rel="stylesheet" href="css/v32.css?v=49">
+<link rel="stylesheet" href="css/capsule.css?v=49">
+<link rel="stylesheet" href="css/scene.css?v=49">
+<link rel="stylesheet" href="css/v36.css?v=49">
+<link rel="stylesheet" href="css/float.css?v=49">
+<link rel="stylesheet" href="css/petmsg.css?v=49">
+<link rel="stylesheet" href="css/entype.css?v=49">
+<link rel="stylesheet" href="css/daily.css?v=49">
+<link rel="stylesheet" href="css/v313.css?v=49">
+
+<!-- v3.10：音乐模块下线，样式与脚本都不再加载（文件仍在磁盘上）
+     要恢复：把 css/music.css、css/music-local.css 两个 link 加回来，再把 js 那三行按序加上。
+-->
+
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="回到总览">
+    <span class="brand-mark">升</span>
+    <span class="brand-text"><strong>升本工坊</strong><em>四川专升本 · 三科备考台</em></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/home" data-nav="home">总览</a>
+    <a href="#/pet" data-nav="pet">学习小屋</a>
+    <a href="#/cs" data-nav="cs">计算机基础</a>
+    <a href="#/math" data-nav="math">高等数学</a>
+    <a href="#/en" data-nav="en">大学英语</a>
+    <a href="#/en/read" data-nav="read">阅读训练</a>
+    <a href="#/mistakes" data-nav="mistakes">错题本</a>
+    <a href="#/exam" data-nav="exam">套卷</a>
+    <a href="#/mock" data-nav="mock">整卷模考</a>
+    <a href="#/real" data-nav="real">真题</a>
+    <a href="#/quiz" data-nav="quiz">小测</a>
+    <a href="#/pro" data-nav="pro">主观题</a>
+    <a href="#/video" data-nav="video">网课</a>
+    <a href="#/topics" data-nav="topics">专题网课</a>
+    <a href="#/plot" data-nav="plot">图形实验室</a>
+    <a href="#/report" data-nav="report">报告</a>
+    <a href="#/focus" data-nav="focus">专注</a>
+  </nav>
+  <div class="topbar-meta">
+    <span class="pill" id="meta-days">—</span>
+    <span class="pill ghost" id="meta-streak">—</span>
+  </div>
+</header>
+
+<main class="view" id="view"></main>
+
+<footer class="foot">
+  <span>内容按四川省普通高校专升本考试要求整理（计算机基础 / 高等数学 / 大学英语），仅作复习框架；具体考点、题型与参考书目以当年官方考纲和招生院校要求为准。所有进度、错题与打卡只存在你这台设备的浏览器里，换设备或清缓存会丢失，建议定期用错题本里的「导出备份」留一份。</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/data-cs.js?v=49"></script>
+<script src="js/data-math.js?v=49"></script>
+<script src="js/data-mathtype.js?v=49"></script>
+<script src="js/data-en.js?v=49"></script>
+<script src="js/data-read.js?v=49"></script>
+<script src="js/data-read2.js?v=49"></script>
+<script src="js/data-read3.js?v=49"></script>
+<script src="js/data-quiz.js?v=49"></script>
+<script src="js/data-quiz2.js?v=49"></script>
+<script src="js/data-exam.js?v=49"></script>
+<script src="js/data-example.js?v=49"></script>
+<script src="js/data-extra.js?v=49"></script>
+<script src="js/data-cs2.js?v=49"></script>
+<script src="js/data-math2.js?v=49"></script>
+<script src="js/data-math3.js?v=49"></script>
+<script src="js/data-cs3.js?v=49"></script>
+<script src="js/data-math4.js?v=49"></script>
+<script src="js/data-en2.js?v=49"></script>
+<script src="js/data-en3.js?v=49"></script>
+<script src="js/data-en4.js?v=49"></script>
+<script src="js/data-en5.js?v=49"></script>
+<script src="js/data-entype.js?v=49"></script>
+<script src="js/data-entype2.js?v=49"></script>
+<script src="js/data-entype3.js?v=49"></script>
+<script src="js/data-entype4.js?v=49"></script>
+<script src="js/data-entype5.js?v=49"></script>
+<script src="js/data-entype6.js?v=49"></script>
+<script src="js/data-entype7.js?v=49"></script>
+<script src="js/data-entype8.js?v=49"></script>
+<script src="js/data-entype9.js?v=49"></script>
+<script src="js/data-entype10.js?v=49"></script>
+<script src="js/data-entype11.js?v=49"></script>
+<script src="js/data-entype12.js?v=49"></script>
+<script src="js/data-entype13.js?v=49"></script>
+<script src="js/data-pet.js?v=49"></script>
+<script src="js/data-pet2.js?v=49"></script>
+
+<script src="js/sync.js?v=49"></script>
+<script src="js/data-video.js?v=49"></script>
+<script src="js/video.js?v=49"></script>
+<script src="js/entype.js?v=49"></script>
+<script src="js/app.js?v=49"></script>
+<script src="js/daily.js?v=49"></script>
+<script src="js/wdrill.js?v=49"></script>
+<script src="js/read.js?v=49"></script>
+<script src="js/mock.js?v=49"></script>
+<script src="js/export-paper.js?v=49"></script>
+<script src="js/features.js?v=49"></script>
+<script src="js/exam.js?v=49"></script>
+<script src="js/plot.js?v=49"></script>
+<script src="js/ai-default.js?v=49"></script>
+<script src="js/ai.js?v=49"></script>
+<script src="js/topic-video.js?v=49"></script>
+<script src="js/example.js?v=49"></script>
+<script src="js/real.js?v=49"></script>
+<script src="js/update-default.js?v=49"></script>
+<script src="js/update.js?v=49"></script>
+<script src="js/diary.js?v=49"></script>
+<script src="js/data-pro.js?v=49"></script>
+<script src="js/proseq.js?v=49"></script>
+<script src="js/remind.js?v=49"></script>
+<script src="js/ainight.js?v=49"></script>
+<!-- v3.10：音乐三个脚本已下线，文件还在 js/ 里。恢复时按 data-music → music → music-local 的顺序加回来。 -->
+<script src="js/float.js?v=49"></script>
+<script src="js/capsule.js?v=49"></script>
+<script src="js/scene.js?v=49"></script>
+<script src="js/data-quote.js?v=49"></script>
+<script src="js/action.js?v=49"></script>
+<script src="js/schedule.js?v=49"></script>
+<script src="js/memo.js?v=49"></script>
+<script src="js/petmsg.js?v=49"></script>
+<script src="js/pet.js?v=49"></script>
+<script src="js/pet2.js?v=49"></script>
+</body>
+</html>
+
+
+

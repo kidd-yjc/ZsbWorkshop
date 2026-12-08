@@ -1,0 +1,202 @@
+/* ==========================================================================
+   升本工坊 v3.0 · 新增样式
+   1) 单词读音按钮（🔊 与 🎙 并排）
+   2) AI 设置页的「模型列表」
+   3) 公式框在窄屏下的留白
+   4) 专注页的响铃按钮与自定义时长输入
+   这一批是把 v2.x 攒下来的界面毛边一起修的，所以单独一个文件，
+   不和 style.css / v23.css / v25.css 混着改，出问题好回退。
+   ========================================================================== */
+
+/* ===== 一、单词卡上的读音按钮 ===== */
+/* 🔊 只读音，不需要麦克风权限；🎙 跟读才开麦克风。
+   两个并排，手机上一个拇指能点到；不要缩成一个图标，那样分不清谁是谁。 */
+.w-btns{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.w-btns .w-say{margin-top:0}
+.w-play{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:24px;padding:0;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--ink3);
+  font-size:12px;line-height:1;cursor:pointer;transition:.15s;
+}
+.w-play:hover{border-color:var(--en);color:var(--en);background:rgba(47,90,76,.07)}
+.w-play.playing{border-color:var(--en);color:#fff;background:var(--en)}
+html[data-theme="dark"] .w-play:hover{background:rgba(121,193,160,.12)}
+html[data-theme="dark"] .w-play.playing{color:#10201a}
+/* 词卡没翻面时中文和搭配是藏着的，读音按钮不该跟着藏——先听再翻更自然 */
+@media print{.w-btns{display:none !important}}
+
+/* ===== 二、AI 设置页：验证后的模型列表 ===== */
+/* 一个模型一行，点一下就选中。列表可能几十项，限高滚动，别把整页撑长。 */
+.mdl-list{
+  display:flex;flex-direction:column;gap:6px;margin-top:12px;
+  max-height:260px;overflow:auto;padding:2px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);
+}
+.mdl{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border:1px solid transparent;border-radius:8px;
+  background:transparent;color:var(--ink2);font-size:12.5px;
+  font-family:var(--sans);text-align:left;cursor:pointer;transition:.14s;
+  width:100%;min-width:0;
+}
+.mdl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdl i{
+  flex:0 0 auto;font-style:normal;font-size:10.5px;color:var(--accent);
+  border:1px solid rgba(156,59,43,.30);border-radius:999px;padding:1px 8px;
+}
+.mdl:hover{border-color:var(--line);background:var(--line2);color:var(--ink)}
+.mdl.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600}
+html[data-theme="dark"] .mdl:hover{background:#241f29}
+html[data-theme="dark"] .mdl.on{background:#3b2621;border-color:rgba(226,121,95,.5)}
+html[data-theme="dark"] .mdl i{border-color:rgba(226,121,95,.45);color:#e2795f}
+
+/* 验证按钮旁边那行提示，错误要红、成功要绿，别只是变灰 */
+.set-msg{font-size:11.5px;line-height:1.6;word-break:break-word}
+.set-msg.ok{color:var(--green)}
+.set-msg.bad{color:#b23a2c}
+html[data-theme="dark"] .set-msg.bad{color:#ff9b86}
+
+/* ===== 三、公式框在窄屏下的留白 ===== */
+/* 桌面 .fx-body 有 14/16 的内边距，手机上要收一点，否则一屏只剩两行公式 */
+@media (max-width:560px){
+  .fx-body{padding:11px 10px;border-radius:9px}
+  .fx-body .katex{font-size:1.04em}
+  .fx-line{padding:4px 0}
+}
+
+/* ===== 四、专注页新增控件 ===== */
+/* 「＋」是个虚线 chips，表示「还能加」；「休息」保持实线 */
+.tm-add{border-style:dashed;color:var(--ink3);font-weight:600}
+.tm-add:hover{border-color:var(--accent);color:var(--accent);border-style:solid}
+/* 自定义时长输入框默认收着，点「＋」才展开 */
+.timer-custom{display:none;gap:8px;margin:10px auto 0;max-width:320px}
+.timer-custom.on{display:flex}
+.timer-custom input{
+  flex:1;min-width:0;padding:7px 10px;
+  border:1px solid var(--line);border-radius:9px;
+  background:var(--card);color:var(--ink);
+  font-size:13px;font-variant-numeric:tabular-nums;
+}
+.timer-custom input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(156,59,43,.10)}
+/* 响铃开关：开着是绿边，关着和普通次按钮一样 */
+.t-bell{font-size:12px;padding:0 12px;min-width:0}
+.t-bell.on{border-color:var(--green);color:var(--green)}
+.t-bell.on:hover{border-color:var(--green);color:var(--green);background:rgba(47,90,76,.06)}
+html[data-theme="dark"] .t-bell.on{border-color:#79c1a0;color:#79c1a0}
+html[data-theme="dark"] .t-bell.on:hover{background:rgba(121,193,160,.12)}
+@media print{.t-bell,.tm-add,.timer-custom{display:none !important}}
+
+/* ===== 五、深色主题下公式框的补充 ===== */
+/* style.css 里已经写了 .fx-body 的深色，这里只补内阴影的对比 */
+html[data-theme="dark"] .fx-body .fx-line + .fx-line{border-top-color:rgba(255,255,255,.08)}
+
+/* ===== 六、单词例句（词卡翻面后） ===== */
+.w-ex{display:none;flex-direction:column;gap:6px;border-top:1px dashed var(--line2);padding-top:8px;margin-top:2px}
+.wcard.open .w-ex{display:flex}
+.w-ex-row{display:grid;grid-template-columns:20px 1fr;gap:0 6px;align-items:start}
+.w-ex-play{border:0;background:none;padding:0;font-size:12px;line-height:1.5;cursor:pointer;opacity:.55}
+.w-ex-play:hover{opacity:1}
+.w-ex-en{font-size:12.5px;color:var(--ink);line-height:1.55}
+.w-ex-cn{grid-column:2;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.w-drill{display:none;margin-top:2px;border:1px solid var(--line2);background:var(--bg2,#faf7f0);color:var(--ink2);
+  font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer;align-self:flex-start;font-family:inherit}
+.wcard.open .w-drill{display:inline-block}
+.w-drill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== 七、小测浮层（单词 / 语法 / 例题共用） ===== */
+body.drill-lock{overflow:hidden}
+.drill-mask{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  background:rgba(28,24,18,.42);padding:20px;backdrop-filter:blur(2px)}
+.drill-mask.on{display:flex}
+.drill-box{width:min(620px,100%);max-height:86vh;overflow:auto;background:var(--bg,#fbf8f1);border-radius:16px;
+  border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.22);display:flex;flex-direction:column}
+.drill-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;
+  font-size:13px;color:var(--ink3);letter-spacing:.02em}
+.drill-x{border:0;background:none;font-size:22px;line-height:1;color:var(--ink3);cursor:pointer;padding:0 4px}
+.drill-x:hover{color:var(--ink)}
+.drill-bar{height:3px;background:var(--line2);margin:0 18px;border-radius:2px;overflow:hidden}
+.drill-bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.drill-body{padding:16px 18px 6px}
+.drill-n{font-size:11.5px;color:var(--ink3);margin:0 0 8px}
+.drill-q{font-size:15.5px;line-height:1.75;color:var(--ink);margin:0 0 14px;font-family:var(--serif)}
+.drill-opts{display:flex;flex-direction:column;gap:8px}
+.drill-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  border:1px solid var(--line2);background:var(--card,#fff);border-radius:10px;padding:9px 12px;
+  font-size:13.5px;line-height:1.6;color:var(--ink);font-family:inherit;transition:.15s}
+.drill-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(150,60,40,.04)}
+.drill-opt:disabled{cursor:default}
+.drill-opt .k{flex:0 0 18px;height:18px;border-radius:50%;background:var(--line2);color:var(--ink2);
+  font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.drill-opt.ok{border-color:#3f7d52;background:rgba(63,125,82,.08)}
+.drill-opt.ok .k{background:#3f7d52;color:#fff}
+.drill-opt.bad{border-color:#b4453a;background:rgba(180,69,58,.08)}
+.drill-opt.bad .k{background:#b4453a;color:#fff}
+.drill-why{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(150,60,40,.06);
+  font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.drill-why b{display:block;margin-bottom:3px;color:var(--accent)}
+.drill-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 16px}
+.drill-tip{font-size:11.5px;color:var(--ink3)}
+.drill-done{padding:8px 18px 18px;text-align:center}
+.drill-score{font-family:var(--serif);font-size:34px;margin:6px 0 2px;color:var(--ink)}
+.drill-sub{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.drill-wrong{text-align:left;display:flex;flex-direction:column;gap:10px;margin:0 0 14px;
+  max-height:34vh;overflow:auto}
+.dw-item{border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--card,#fff)}
+.dw-q{font-size:12.5px;line-height:1.6;margin:0 0 4px;color:var(--ink)}
+.dw-a{font-size:12px;color:#3f7d52;margin:0 0 3px}
+.dw-w{font-size:11.5px;color:var(--ink3);line-height:1.6;margin:0}
+.drill-acts{display:flex;gap:10px;justify-content:center}
+
+html[data-theme="dark"] .drill-mask{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] .w-drill{background:rgba(255,255,255,.04)}
+
+/* ===== 八、数学例题精讲 ===== */
+.mex-wrap{margin-top:6px}
+.chapter-head.sub{margin-top:26px}
+.chapter-head.sub h2{font-size:15px}
+.mex{border:1px solid var(--line2);border-radius:12px;background:var(--card,#fff);padding:14px 16px;margin-bottom:12px}
+.mex header{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.mex-n{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(150,60,40,.1);color:var(--accent);
+  font-size:11px;display:flex;align-items:center;justify-content:center}
+.mex-t{font-size:13.5px;font-weight:600;color:var(--ink)}
+.mex-q{font-size:14px;line-height:1.9;color:var(--ink)}
+.mex-d{margin-top:10px;border-top:1px dashed var(--line2);padding-top:8px}
+.mex-d summary{font-size:12.5px;color:var(--ink2);cursor:pointer;list-style:none}
+.mex-d summary::-webkit-details-marker{display:none}
+.mex-d summary::before{content:'▸ ';color:var(--ink3)}
+.mex-d[open] summary::before{content:'▾ '}
+.msteps,.csteps{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.msteps li,.csteps li{font-size:13px;line-height:1.9;color:var(--ink2)}
+.mex-a{margin:10px 0 0;font-size:13.5px;color:var(--ink);background:rgba(63,125,82,.07);
+  border-radius:8px;padding:8px 10px}
+.mex-a b{color:#3f7d52;margin-right:4px}
+
+/* ===== 九、计算机实例 ===== */
+.cex-wrap{margin:4px 0 22px;display:flex;flex-direction:column;gap:10px}
+.cex{border-left:2px solid var(--accent);background:rgba(150,60,40,.03);border-radius:0 10px 10px 0;
+  padding:12px 16px}
+.cex header{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.cex-n{font-size:11px;color:var(--accent);letter-spacing:.04em}
+.cex-t{font-size:13.5px;font-weight:600;color:var(--ink)}
+.cex-case{font-size:12.5px;line-height:1.85;color:var(--ink2);margin:0}
+.cex-d{margin-top:8px}
+.cex-d summary{font-size:12px;color:var(--ink2);cursor:pointer;list-style:none}
+.cex-d summary::-webkit-details-marker{display:none}
+.cex-d summary::before{content:'▸ ';color:var(--ink3)}
+.cex-d[open] summary::before{content:'▾ '}
+.cex-tk{margin:10px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+.cex-tk b{color:var(--accent);margin-right:4px}
+
+/* ===== 十、语法例句 ===== */
+.acc-tag{float:right;font-style:normal;font-size:11px;color:var(--ink3);font-weight:400}
+.g-ex{margin-top:12px;border-top:1px dashed var(--line2);padding-top:10px}
+.g-ex-h{font-size:11.5px;color:var(--ink3);letter-spacing:.06em;margin:0 0 8px}
+.g-ex-item{margin-bottom:10px}
+.g-ex-line{display:flex;gap:6px;align-items:flex-start}
+.g-ex-play{border:0;background:none;padding:0;font-size:12px;cursor:pointer;opacity:.55;line-height:1.6}
+.g-ex-play:hover{opacity:1}
+.g-ex-en{font-size:13.5px;color:var(--ink);line-height:1.7;font-family:var(--serif)}
+.g-ex-cn{font-size:12px;color:var(--ink3);line-height:1.7;margin:2px 0 0 22px}
+.g-ex-note{font-size:11.5px;color:var(--accent);line-height:1.7;margin:3px 0 0 22px}
+.g-ex .btn{margin-top:6px}

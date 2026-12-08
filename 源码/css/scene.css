@@ -1,0 +1,311 @@
+/* 升本工坊 v3.6.0 · 小屋场景
+   ------------------------------------------------------------------
+   七个场景只改两样东西：.pg-hero 的背景，和 --sc-glow（立绘后面那团光）。
+   别的属性一个都不动，免得把 v3.1 排好的 hero 布局顶乱。
+   night / late 两个是暗场景，里面那些硬编码 #fffdf8 的小卡要单独压暗，
+   否则深夜里挂一块白板，比不换背景还难看。 */
+
+/* 台词行 */
+.pg-scene-say{
+  margin:13px 0 0;padding:9px 13px 9px 12px;
+  border-left:2px solid var(--line,#e2dac9);
+  font-size:13px;line-height:1.72;color:var(--ink2,#585247);
+}
+
+/* ---------- 清晨：暖橙 + 晨光斜进来 ---------- */
+.pg-hero.sc-morning{
+  background:
+    radial-gradient(72% 96% at 10% 6%, rgba(255,206,140,.85), transparent 62%),
+    radial-gradient(78% 88% at 94% 92%, rgba(255,238,208,.92), transparent 60%),
+    linear-gradient(165deg,#fff8ec,#fdf0dd);
+  --sc-glow:rgba(255,190,110,.62);
+}
+.pg-hero.sc-morning .pg-glow{left:16px;top:24%;width:300px;height:300px}
+
+/* ---------- 白天：明亮，带一点冷调 ---------- */
+.pg-hero.sc-day{
+  background:
+    radial-gradient(76% 98% at 12% 10%, rgba(224,238,250,.92), transparent 62%),
+    radial-gradient(76% 88% at 90% 86%, rgba(240,247,234,.86), transparent 60%),
+    linear-gradient(165deg,#fdfcf7,#f5f8f2);
+  --sc-glow:rgba(255,246,214,.5);
+}
+
+/* ---------- 夜里：暗蓝紫，桌上只剩一盏灯 ---------- */
+.pg-hero.sc-night{
+  background:
+    radial-gradient(64% 86% at 16% 12%, rgba(108,96,148,.55), transparent 62%),
+    radial-gradient(66% 88% at 90% 84%, rgba(74,96,124,.5), transparent 62%),
+    linear-gradient(165deg,#2b2735,#211f2a);
+  --sc-glow:rgba(255,188,112,.58);
+  border-color:#3a3444;
+}
+.pg-hero.sc-night h1,
+.pg-hero.sc-night .eyebrow{color:#f4eee4}
+.pg-hero.sc-night .pg-desc{color:#b5adb8}
+.pg-hero.sc-night .pg-scene-say{color:#d8cfc4;border-left-color:#5a4b52}
+.pg-hero.sc-night .pet-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#e3dbd0}
+.pg-hero.sc-night .pg-ring{background:conic-gradient(#d98ba0 calc(var(--p,0) * 1%), #3a3444 0)}
+.pg-hero.sc-night .pg-ring::after{background:#232029}
+.pg-hero.sc-night .pg-ring em{color:#9d94a0}
+.pg-hero.sc-night .pg-today-li li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.pg-hero.sc-night .pg-today-li em{color:#9d94a0}
+
+/* ---------- 深夜：更黑，只有一小圈台灯 ---------- */
+.pg-hero.sc-late{
+  background:
+    radial-gradient(46% 62% at 22% 30%, rgba(255,176,96,.34), transparent 70%),
+    radial-gradient(60% 80% at 88% 90%, rgba(52,58,84,.6), transparent 64%),
+    linear-gradient(168deg,#1d1b24,#15141c);
+  --sc-glow:rgba(255,168,88,.46);
+  border-color:#302b3a;
+}
+.pg-hero.sc-late .pg-glow{left:8px;top:26%;width:240px;height:240px;filter:blur(12px)}
+.pg-hero.sc-late h1,
+.pg-hero.sc-late .eyebrow{color:#efe7db}
+.pg-hero.sc-late .pg-desc{color:#a79fa9}
+.pg-hero.sc-late .pg-scene-say{color:#cfc5b9;border-left-color:#4b3f46}
+.pg-hero.sc-late .pet-chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#dcd3c8}
+.pg-hero.sc-late .pg-ring{background:conic-gradient(#c98297 calc(var(--p,0) * 1%), #302b3a 0)}
+.pg-hero.sc-late .pg-ring::after{background:#191720}
+.pg-hero.sc-late .pg-ring em{color:#8f8792}
+.pg-hero.sc-late .pg-today-li li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09)}
+.pg-hero.sc-late .pg-today-li em{color:#8f8792}
+
+/* ---------- 冲刺：考前三十天，红棕 + 纸堆 ---------- */
+.pg-hero.sc-exam{
+  background:
+    radial-gradient(74% 96% at 14% 10%, rgba(240,196,168,.86), transparent 62%),
+    radial-gradient(74% 88% at 92% 88%, rgba(238,222,206,.9), transparent 60%),
+    linear-gradient(165deg,#fdf4ee,#f9ece2);
+  --sc-glow:rgba(240,170,130,.5);
+  border-color:#e6cdbe;
+}
+
+/* ---------- 连打：暖金，有星星的感觉 ---------- */
+.pg-hero.sc-streak7{
+  background:
+    radial-gradient(50% 60% at 16% 18%, rgba(255,226,160,.72), transparent 66%),
+    radial-gradient(46% 56% at 84% 78%, rgba(255,236,196,.6), transparent 66%),
+    linear-gradient(165deg,#fdf8ec,#f8f1df);
+  --sc-glow:rgba(255,206,110,.62);
+}
+.pg-hero.sc-streak7 .pg-glow{
+  box-shadow:0 0 0 1px rgba(255,214,140,.35) inset;
+}
+
+/* ---------- 断签：低饱和灰蓝，房间暗一档 ---------- */
+.pg-hero.sc-cold{
+  background:
+    radial-gradient(70% 92% at 12% 12%, rgba(206,214,220,.8), transparent 62%),
+    radial-gradient(70% 86% at 90% 86%, rgba(214,216,210,.7), transparent 62%),
+    linear-gradient(165deg,#f3f4f3,#e9ebe9);
+  --sc-glow:rgba(200,210,214,.4);
+  border-color:#d8dcda;
+  filter:saturate(.86);
+}
+
+/* ================= 深色主题下再压一档 =================
+   浅色场景在深色界面里会像贴了张白纸，统一降亮度、换成暗底。 */
+html[data-theme="dark"] .pg-hero.sc-morning{
+  background:
+    radial-gradient(70% 92% at 12% 8%, rgba(120,82,48,.62), transparent 62%),
+    radial-gradient(70% 86% at 92% 90%, rgba(86,68,52,.5), transparent 62%),
+    linear-gradient(165deg,#2a2018,#221b16);
+  border-color:#42332a;
+}
+html[data-theme="dark"] .pg-hero.sc-morning h1,
+html[data-theme="dark"] .pg-hero.sc-morning .eyebrow{color:#f2e6d6}
+html[data-theme="dark"] .pg-hero.sc-morning .pg-desc{color:#b3a596}
+
+html[data-theme="dark"] .pg-hero.sc-day{
+  background:
+    radial-gradient(70% 92% at 12% 10%, rgba(46,62,80,.6), transparent 62%),
+    radial-gradient(70% 86% at 90% 86%, rgba(44,58,50,.5), transparent 62%),
+    linear-gradient(165deg,#1e2228,#1a1d20);
+  border-color:#2f3540;
+}
+html[data-theme="dark"] .pg-hero.sc-day h1,
+html[data-theme="dark"] .pg-hero.sc-day .eyebrow{color:#e9e5dc}
+html[data-theme="dark"] .pg-hero.sc-day .pg-desc{color:#a8a59f}
+
+html[data-theme="dark"] .pg-hero.sc-exam{
+  background:
+    radial-gradient(70% 92% at 12% 10%, rgba(110,62,48,.62), transparent 62%),
+    radial-gradient(70% 86% at 90% 88%, rgba(70,54,46,.5), transparent 62%),
+    linear-gradient(165deg,#281c19,#211816);
+  border-color:#452f29;
+}
+html[data-theme="dark"] .pg-hero.sc-exam h1,
+html[data-theme="dark"] .pg-hero.sc-exam .eyebrow{color:#f3e6e0}
+html[data-theme="dark"] .pg-hero.sc-exam .pg-desc{color:#b5a49c}
+
+html[data-theme="dark"] .pg-hero.sc-streak7{
+  background:
+    radial-gradient(60% 76% at 14% 14%, rgba(126,96,40,.55), transparent 64%),
+    radial-gradient(56% 70% at 86% 80%, rgba(92,76,44,.48), transparent 64%),
+    linear-gradient(165deg,#28221a,#201b15);
+  border-color:#453a26;
+}
+html[data-theme="dark"] .pg-hero.sc-streak7 h1,
+html[data-theme="dark"] .pg-hero.sc-streak7 .eyebrow{color:#f6ecd8}
+html[data-theme="dark"] .pg-hero.sc-streak7 .pg-desc{color:#b5aa97}
+
+html[data-theme="dark"] .pg-hero.sc-cold{
+  background:
+    radial-gradient(70% 90% at 12% 12%, rgba(52,60,66,.55), transparent 62%),
+    radial-gradient(70% 86% at 90% 86%, rgba(48,54,52,.5), transparent 62%),
+    linear-gradient(165deg,#1e2122,#1a1c1d);
+  border-color:#2f3536;
+}
+html[data-theme="dark"] .pg-hero.sc-cold h1,
+html[data-theme="dark"] .pg-hero.sc-cold .eyebrow{color:#dcd9d4}
+html[data-theme="dark"] .pg-hero.sc-cold .pg-desc{color:#a09d99}
+
+/* 深色主题下，浅场景里那些写死的浅色小卡也要一起压暗 */
+html[data-theme="dark"] .pg-hero .pg-ring{background:conic-gradient(#d98ba0 calc(var(--p,0) * 1%), #35303a 0)}
+html[data-theme="dark"] .pg-hero .pg-ring::after{background:#252129}
+html[data-theme="dark"] .pg-hero .pg-today-li li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+
+/* 手机：hero 是单列，光晕别挡字 */
+@media (max-width:560px){
+  .pg-hero .pg-glow{left:-30px;top:8%;width:200px;height:200px;opacity:.7}
+
+  /* v3.6.0：一屏要装下「简报 + 小岸 + 动作条」。
+     实测 390×844 时 hero 475 + 动作条 181 = 656，而首屏只剩 532，
+     动作条整个掉到折叠线下面，用户根本发现不了新功能。
+     这里把立绘压到 150、任务环收掉（「今日 0/6」简报卡里已有），
+     动作条改成一行五个紧凑按钮，总高 106。
+     改这里之前先在 390×844 下量一遍 pa-wrap 的 top，别再把它顶出去。 */
+  .pg-hero{padding:16px 14px 14px;gap:12px}
+  .pg-hero .pg-sprite{max-height:150px}
+  .pg-hero .pg-today{display:none}
+  .pg-hero .pg-meta h1{font-size:22px}
+  .pg-hero .pg-desc{font-size:12.5px;line-height:1.5;margin:2px 0 8px}
+  .pg-hero .pg-scene-say{font-size:12px;margin-top:8px;padding-top:8px}
+  .pet-grow{gap:12px}
+}
+
+/* ================= 动作菜单（v3.6.0） ================= */
+.pa-wrap{
+  margin:16px 0 0;padding:14px 16px;
+  background:var(--card,#fffdf7);border:1px solid var(--line,#e2dac9);border-radius:16px;
+}
+.pa-heart{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:12px;color:var(--ink3,#8d8577)}
+.pa-heart-lbl{flex:0 0 auto}
+.pa-heart-bar{flex:1 1 auto;height:6px;border-radius:999px;background:#eee7d8;overflow:hidden}
+.pa-heart-bar i{
+  display:block;height:100%;border-radius:999px;min-width:4px;
+  background:linear-gradient(90deg,#d98ba0,#e0a86b);
+  transition:width .3s ease;
+}
+.pa-heart b{flex:0 0 auto;font-weight:600;color:var(--ink2,#585247)}
+
+.pa-bar{display:flex;gap:8px;flex-wrap:wrap}
+.pa-btn{
+  flex:1 1 0;min-width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:10px 6px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line2,#eee7d8);background:#fdfaf2;color:var(--ink2,#585247);
+  font-family:inherit;font-size:19px;line-height:1;
+  transition:transform .14s,border-color .16s,background .16s;
+}
+.pa-btn em{font-style:normal;font-size:11.5px;color:var(--ink3,#8d8577)}
+.pa-btn:hover{border-color:#cbb89a;background:#fbf6ea}
+.pa-btn:active{transform:scale(.96)}
+
+.pg-scene-say.pop{animation:sayPop .34s ease}
+@keyframes sayPop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+html[data-theme="dark"] .pa-wrap{background:#1d1b20;border-color:#2e2b33}
+html[data-theme="dark"] .pa-heart{color:#877f74}
+html[data-theme="dark"] .pa-heart-bar{background:#332e37}
+html[data-theme="dark"] .pa-heart b{color:#b7afa2}
+html[data-theme="dark"] .pa-btn{background:#232128;border-color:#35313a;color:#b7afa2}
+html[data-theme="dark"] .pa-btn em{color:#877f74}
+html[data-theme="dark"] .pa-btn:hover{background:#2b2630;border-color:#544c58}
+
+/* 手机端动作条必须排在 .pa-wrap / .pa-bar 定义之后，
+   否则 flex-wrap:nowrap 会被上面的 wrap 反压，五个按钮挤成两行（181px → 掉出首屏）。 */
+@media (max-width:560px){
+  .pa-wrap{padding:9px 11px;margin-top:0;border-radius:14px}
+  .pa-heart{margin-bottom:7px;font-size:10.5px;gap:7px}
+  .pa-bar{flex-wrap:nowrap;gap:4px}
+  .pa-btn{flex:1 1 0;min-width:0;padding:6px 2px;font-size:16px;gap:1px;border-radius:10px}
+  .pa-btn em{font-size:10px;letter-spacing:0;white-space:nowrap}
+}
+
+/* ================= 主动日程浮层（v3.6.0） ================= */
+/* 放顶部滑下来，不要放底部：底部有动作条，压上去用户就点不到按钮了。 */
+.sh-note{
+  position:fixed;left:14px;right:14px;top:62px;z-index:60;
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 13px;border-radius:14px;
+  background:var(--card,#fffdf7);border:1px solid var(--line,#e2dac9);
+  box-shadow:0 10px 30px rgba(60,50,35,.16);
+  animation:shIn .32s ease;cursor:pointer;
+}
+.sh-av{flex:0 0 auto;font-size:20px;line-height:1.2}
+.sh-txt{flex:1 1 auto;min-width:0}
+.sh-txt b{display:block;font-size:11.5px;color:var(--ink3,#8d8577);font-weight:600;margin-bottom:3px}
+.sh-txt span{display:block;font-size:13.5px;line-height:1.55;color:var(--ink,#211f1b)}
+.sh-x{
+  flex:0 0 auto;width:22px;height:22px;padding:0;border:none;background:none;cursor:pointer;
+  color:var(--ink3,#8d8577);font-size:17px;line-height:1;font-family:inherit;
+}
+/* 断签便条用暖黄，和日常打招呼区分开。
+   action.js/schedule.js 传 kind='note' 时 className 正好是 "sh-note sh-note"，
+   两个类叠在一起才命中下面这条 —— 故意写成双写提权重，别当重复选择器删掉。 */
+.sh-note.sh-note{background:#fdf6e3;border-color:#e8d9b0}
+.sh-note.out{animation:shOut .26s ease forwards}
+
+@keyframes shIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes shOut{to{opacity:0;transform:translateY(-10px)}}
+
+html[data-theme="dark"] .sh-note{background:#232128;border-color:#35313a;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+html[data-theme="dark"] .sh-txt b{color:#877f74}
+html[data-theme="dark"] .sh-txt span{color:#ece6db}
+html[data-theme="dark"] .sh-x{color:#877f74}
+html[data-theme="dark"] .sh-note.sh-note{background:#2b2618;border-color:#4a3f24}
+
+@media (max-width:560px){
+  /* tab 栏占到 ~120px，浮层从它下面出来，别把「小屋/复盘/提醒」挡掉 */
+  .sh-note{left:10px;right:10px;top:128px;padding:11px 12px}
+  .sh-txt span{font-size:13px}
+}
+
+/* ================= 回忆时间线（v3.6.0） ================= */
+.mm-empty{margin:6px 0 2px;font-size:13px;line-height:1.85;color:var(--ink3,#8d8577)}
+.mm-list{list-style:none;margin:10px 0 2px;padding:0 0 0 18px;position:relative}
+.mm-list::before{
+  content:'';position:absolute;left:3px;top:7px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,var(--line,#e2dac9),transparent);
+}
+.mm-list li{position:relative;padding:0 0 16px}
+.mm-list li:last-child{padding-bottom:2px}
+.mm-list li::before{
+  content:'';position:absolute;left:-18px;top:6px;width:8px;height:8px;border-radius:50%;
+  background:var(--card,#fffdf7);border:2px solid #d98ba0;
+}
+.mm-list b{
+  display:block;font-size:11px;letter-spacing:.4px;color:var(--ink3,#8d8577);font-weight:600;
+}
+.mm-list b.mm-none{opacity:.45}
+.mm-list em{
+  display:block;font-style:normal;font-size:14px;font-weight:600;
+  color:var(--ink,#211f1b);margin:1px 0 3px;
+}
+.mm-list span{display:block;font-size:12.5px;line-height:1.65;color:var(--ink2,#585247)}
+
+html[data-theme="dark"] .mm-list::before{background:linear-gradient(180deg,#35313a,transparent)}
+html[data-theme="dark"] .mm-list li::before{background:#232128;border-color:#d98ba0}
+html[data-theme="dark"] .mm-list em{color:#ece6db}
+html[data-theme="dark"] .mm-list span{color:#b7afa2}
+html[data-theme="dark"] .mm-empty{color:#877f74}
+
+/* ---------- v3.9.0 励志语录的署名 ----------
+   名言后面那句「—— 海明威」不该跟正文一样重。小一号、淡一档，
+   但保留 --ink2 的色系，深色主题下自动跟着变浅。 */
+.pg-scene-say .say-by{
+  font-size:11px;font-style:normal;font-weight:400;
+  opacity:.66;white-space:nowrap;margin-left:1px;
+}

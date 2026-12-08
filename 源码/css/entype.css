@@ -1,0 +1,83 @@
+/* 升本工坊 v3.11.0 · 英语题型专练样式 */
+.et-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+.et-tab {
+  font: inherit; font-size: 12.5px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink2); cursor: pointer;
+}
+.et-tab i { font-style: normal; font-size: 10.5px; opacity: .55; margin-left: 4px; }
+.et-tab.on { background: var(--en); border-color: var(--en); color: #fff; }
+.et-tab.on i { opacity: .8; }
+
+.et-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 14px 15px 16px; box-shadow: var(--shadow); }
+.et-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.et-head b { font-size: 14.5px; }
+.et-lv { font-size: 10.5px; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--en-soft); color: var(--en); }
+.et-tip { display: block; font-size: 11px; color: var(--ink3); margin-top: 3px; }
+.et-nav { display: flex; align-items: center; gap: 6px; }
+.et-idx { font-size: 11px; color: var(--ink3); min-width: 38px; text-align: center; }
+.et-btn {
+  font: inherit; font-size: 12px; padding: 5px 11px; border-radius: 8px;
+  border: 1px solid var(--line); background: transparent; color: var(--ink2); cursor: pointer;
+}
+.et-btn:disabled { opacity: .38; cursor: default; }
+.et-btn.hot { background: var(--en); border-color: var(--en); color: #fff; }
+
+.et-pass { font-family: var(--serif); font-size: 14.5px; line-height: 2.05; color: var(--ink); white-space: pre-wrap; }
+.et-pass .et-blank { display: inline-block; margin: 0 2px; }
+.et-sel {
+  font: inherit; font-size: 12.5px; font-family: var(--sans); padding: 3px 5px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); max-width: 168px;
+}
+.et-sel.ok { border-color: #2f7a54; background: #e8f4ec; }
+.et-sel.bad { border-color: #b3452f; background: #fbeae5; }
+
+.et-words { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.et-w { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--en-soft); color: var(--en); }
+.et-opts { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.et-opt { font-size: 12.5px; line-height: 1.9; color: var(--ink2); }
+.et-opt b { color: var(--en); margin-right: 4px; }
+
+.et-act { display: flex; gap: 8px; margin: 14px 0 6px; }
+.et-res { font-size: 12.5px; line-height: 1.85; }
+.et-ok { color: #2f7a54; margin: 6px 0 0; }
+.et-bad { color: #a13f2c; margin: 6px 0 4px; }
+.et-why { margin: 0; padding-left: 18px; color: var(--ink2); }
+.et-why li { margin: 3px 0; }
+.et-why i { font-style: normal; color: var(--ink); font-weight: 600; }
+
+.et-dlg { display: flex; flex-direction: column; gap: 9px; }
+.et-line { display: flex; gap: 8px; align-items: flex-start; }
+.et-line.r { flex-direction: row-reverse; }
+.et-who { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--en-soft); color: var(--en); font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.et-say { font-size: 13.5px; line-height: 1.9; background: var(--paper); border-radius: 10px; padding: 7px 10px; max-width: 82%; }
+.et-line.r .et-say { background: var(--en-soft); }
+
+.et-proof { display: flex; flex-direction: column; gap: 8px; }
+.et-pl { border: 1px solid var(--line2); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+.et-pbad { font-size: 13px; line-height: 1.7; }
+.et-pbad b { display: inline-block; width: 18px; color: var(--ink3); }
+.et-pgood { margin-top: 6px; font-size: 12.5px; line-height: 1.8; color: var(--ink2); }
+.et-pfix { color: #2f7a54; font-weight: 600; margin-right: 8px; }
+
+.et-task { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--paper); }
+.et-cn { font-size: 13.5px; line-height: 1.9; margin: 0 0 8px; }
+.et-req { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--ink2); line-height: 1.8; }
+.et-score { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; }
+.et-score b { color: var(--ink3); font-weight: 500; }
+.et-pt { padding: 2px 8px; border-radius: 999px; background: var(--en-soft); color: var(--en); }
+.et-input {
+  width: 100%; margin-top: 12px; font: inherit; font-size: 13.5px; line-height: 1.9;
+  padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); resize: vertical;
+}
+.et-sample { margin-top: 12px; }
+.et-sample summary { font-size: 12.5px; color: var(--en); cursor: pointer; }
+.et-pre { white-space: pre-wrap; font-family: var(--serif); font-size: 13.5px; line-height: 1.95; margin: 8px 0 0; color: var(--ink); }
+
+@media (max-width: 420px) {
+  .et-sel { max-width: 132px; font-size: 12px; }
+  .et-say { max-width: 78%; font-size: 13px; }
+}
+
+/* 英语页 tab 有六个，横向滚动会把「题型」藏起来，改成可换行 */
+#view .tabs.tabs-wrap { flex-wrap: wrap; overflow: visible; row-gap: 0; }
+#view .tabs.tabs-wrap button { padding: 9px 11px; font-size: 13px; }

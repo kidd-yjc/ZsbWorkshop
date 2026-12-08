@@ -1,0 +1,357 @@
+/* ===== v2.5.0：阅读训练 / 整卷模考 / 单词排程 / 时段统计 =====
+   只放这一版新增的样式，改老页面不要去动 style.css 和 v23.css。
+   变量沿用 :root 那一套（--paper / --card / --ink / --line / --accent …），
+   深色主题写在文末，靠 html[data-theme="dark"] 覆盖。 */
+
+/* ---------- 阅读训练：列表 ---------- */
+.rd-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rd-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px 13px;cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.rd-card:hover{transform:translateY(-2px);border-color:var(--en);box-shadow:var(--shadow)}
+.rd-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11.5px;color:var(--ink3)}
+.rd-k{padding:1px 8px;border-radius:20px;font-weight:600;letter-spacing:.02em}
+.rd-k.k-reading{background:var(--en-soft);color:var(--en)}
+.rd-k.k-cloze{background:var(--math-soft);color:var(--math)}
+.rd-k.k-sevenfive{background:var(--cs-soft);color:var(--cs)}
+.rd-topic{margin-left:auto}
+.rd-card h3{font-size:15.5px;margin-bottom:6px}
+.rd-abs{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-bottom:10px}
+.rd-foot{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink3);border-top:1px dashed var(--line2);padding-top:9px}
+.rd-go{color:var(--accent);font-weight:600}
+
+/* ---------- 阅读训练：卷面 ---------- */
+.rd-bar{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  padding:9px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  position:sticky;top:0;z-index:12;
+}
+.rd-bar-t{font-size:12.5px;color:var(--ink2)}
+.rd-bar-n{margin-left:auto;font-size:12px;color:var(--ink3)}
+.rd-score{
+  margin-left:auto;font-weight:700;font-size:15px;padding:1px 12px;border-radius:20px;
+  background:var(--line2);color:var(--ink2);
+}
+.rd-score.good{background:var(--en-soft);color:var(--en)}
+.rd-score.mid{background:var(--math-soft);color:var(--math)}
+.rd-score.bad{background:var(--accent-soft);color:var(--accent)}
+
+.rd-paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 30px 22px;box-shadow:var(--shadow);
+}
+.rd-title{font-size:19px;margin-bottom:16px;text-align:center}
+.rd-text{font-size:14.5px;line-height:1.95;color:var(--ink2);letter-spacing:.01em}
+.rd-text p{margin-bottom:14px;text-indent:2em}
+.rd-text p:last-child{margin-bottom:0}
+/* 挖空标记：没答是灰圈，答过是实心 */
+.rd-bk{
+  display:inline-block;min-width:17px;height:17px;line-height:17px;text-align:center;
+  font-size:11px;font-weight:700;font-style:normal;border-radius:50%;
+  background:var(--line2);color:var(--ink3);vertical-align:1px;margin:0 1px;
+}
+.rd-bk.on{background:var(--accent);color:#fff}
+
+.rd-qs{margin-top:24px;border-top:1px solid var(--line2);padding-top:20px}
+.rd-q{margin-bottom:18px}
+.rd-q-h{display:flex;gap:9px;font-size:14px;color:var(--ink);margin-bottom:9px}
+.rd-q-h b{
+  flex:0 0 20px;height:20px;line-height:20px;text-align:center;font-size:11.5px;
+  border-radius:50%;background:var(--line2);color:var(--ink2);font-weight:700;
+}
+.rd-q.ok .rd-q-h b{background:var(--en);color:#fff}
+.rd-q.bad .rd-q-h b{background:var(--accent);color:#fff}
+.rd-opts{display:flex;flex-direction:column;gap:7px;margin-left:29px}
+.rd-o{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;font-size:13.5px;color:var(--ink2);line-height:1.6;
+  transition:border-color .14s,background .14s;
+}
+.rd-o:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.rd-o i{flex:0 0 17px;font-style:normal;font-weight:700;color:var(--ink3);font-size:12px}
+.rd-o.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.rd-o.on i{color:var(--accent)}
+.rd-o.right{border-color:var(--en);background:var(--en-soft);color:var(--en)}
+.rd-o.right i{color:var(--en)}
+.rd-o.wrong{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.rd-o:disabled{cursor:default;opacity:.96}
+.rd-why{
+  margin:9px 0 0 29px;padding:9px 12px;border-left:2px solid var(--green);
+  background:var(--line2);border-radius:0 8px 8px 0;font-size:12.5px;color:var(--ink2);line-height:1.75;
+}
+
+.rd-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- 完形 / 七选五 的空 ---------- */
+.clz-wrap{margin-top:22px;border-top:1px solid var(--line2);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.clz{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.clz.ok{border-color:var(--en);background:var(--en-soft)}
+.clz.bad{border-color:var(--accent);background:var(--accent-soft)}
+.clz-h{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.clz-h b{
+  width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;
+  background:var(--line2);color:var(--ink2);font-size:11.5px;
+}
+.clz.ok .clz-h b{background:var(--en);color:#fff}
+.clz.bad .clz-h b{background:var(--accent);color:#fff}
+.clz-mark{font-size:12px;color:var(--ink2);font-weight:600}
+.clz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.clz-o{
+  display:flex;gap:7px;align-items:flex-start;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:6px 10px;font-size:13px;color:var(--ink2);line-height:1.55;
+}
+.clz-o:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.clz-o i{font-style:normal;font-weight:700;color:var(--ink3);font-size:11.5px;flex:0 0 14px}
+.clz-o.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.clz-o.right{border-color:var(--en);background:var(--en-soft);color:var(--en)}
+.clz-o.wrong{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.clz-o:disabled{cursor:default}
+.clz-why{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:8px;padding-left:28px}
+
+.sf-opts{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-top:20px}
+.sf-opts-h{font-size:11.5px;color:var(--ink3);margin-bottom:9px;letter-spacing:.04em}
+.sf-opt{display:flex;gap:9px;font-size:13px;color:var(--ink2);line-height:1.8;padding:2px 0}
+.sf-opt i{flex:0 0 15px;font-style:normal;font-weight:700;color:var(--accent)}
+.sf-chips{display:flex;gap:6px;flex-wrap:wrap}
+.sf-chip{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);font-size:13px;font-weight:600;
+}
+.sf-chip:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.sf-chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.sf-chip.right{border-color:var(--en);background:var(--en);color:#fff}
+.sf-chip.wrong{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- 整卷模考 ---------- */
+.mock-hero .fk-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mock-plan{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;box-shadow:var(--shadow);
+}
+.mock-plan h2{font-size:17px;margin-bottom:6px}
+.mock-note{font-size:12.5px;color:var(--ink3);line-height:1.8;margin-bottom:16px}
+.mock-order{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.mock-seg{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);
+}
+.mock-seg .ms-n{
+  width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;
+  background:var(--line2);color:var(--ink2);font-size:12px;font-weight:700;flex:0 0 24px;
+}
+.mock-seg.s-cs .ms-n{background:var(--cs-soft);color:var(--cs)}
+.mock-seg.s-math .ms-n{background:var(--math-soft);color:var(--math)}
+.mock-seg.s-en .ms-n{background:var(--en-soft);color:var(--en)}
+.mock-seg b{font-size:13.5px}
+.mock-seg .ms-t{margin-left:auto;font-size:12px;color:var(--ink3)}
+
+.mock-run{padding-bottom:90px}
+.mock-top{
+  display:flex;align-items:center;gap:14px;padding:10px 16px;margin-bottom:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  position:sticky;top:0;z-index:14;
+}
+.mock-clock{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:19px;font-weight:700;color:var(--ink)}
+.mock-clock.warn{color:var(--accent)}
+.mock-clock.pause{color:var(--ink3)}
+.mock-segname{font-size:12.5px;color:var(--ink2)}
+.mock-prog{margin-left:auto;font-size:12px;color:var(--ink3)}
+.mock-nav{display:flex;gap:6px;align-items:center}
+
+.mock-paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 28px}
+.mock-paper h3{font-size:15px;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--line2)}
+.mock-q{margin-bottom:20px}
+.mock-q-h{display:flex;gap:9px;font-size:14px;margin-bottom:9px;line-height:1.75}
+.mock-q-h b{flex:0 0 22px;height:22px;line-height:22px;text-align:center;border-radius:6px;background:var(--line2);color:var(--ink2);font-size:11.5px}
+.mock-q-h .mq-t{flex:1}
+.mock-opts{display:flex;flex-direction:column;gap:7px;margin-left:31px}
+.mock-o{
+  display:flex;gap:9px;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:7px 12px;font-size:13.5px;color:var(--ink2);line-height:1.6;
+}
+.mock-o:hover{border-color:var(--accent);background:var(--accent-soft)}
+.mock-o i{flex:0 0 16px;font-style:normal;font-weight:700;color:var(--ink3);font-size:12px}
+.mock-o.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.mock-o.on i{color:var(--accent)}
+
+.mock-foot{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(1020px,100%);display:flex;gap:10px;align-items:center;
+  padding:11px 18px;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px -18px rgba(33,31,27,.5);z-index:30;
+}
+.mock-foot .hint{margin-left:auto}
+
+.mock-report{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.mock-total{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.mock-big{font-size:46px;font-weight:700;font-family:var(--serif);line-height:1.1}
+.mock-big em{font-size:16px;font-style:normal;color:var(--ink3);font-weight:400}
+.mock-sub{font-size:13px;color:var(--ink2);line-height:1.85}
+.mock-bars{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.mock-bar{display:flex;align-items:center;gap:12px}
+.mock-bar .mb-n{flex:0 0 74px;font-size:12.5px;color:var(--ink2)}
+.mock-bar .bar{flex:1;height:9px;border-radius:20px;background:var(--line2);overflow:hidden}
+.mock-bar .bar i{display:block;height:100%;border-radius:20px}
+.mock-bar .mb-v{flex:0 0 74px;text-align:right;font-size:12px;color:var(--ink3)}
+
+/* ---------- 单词排程 ---------- */
+.srs-word-bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--en);
+  border-radius:var(--r);padding:14px 18px;margin-bottom:16px;
+}
+.srs-word-bar .swb-n{font-size:13px;color:var(--ink2)}
+.srs-word-bar .swb-n b{font-size:20px;color:var(--en);font-family:var(--serif)}
+.srs-word-bar .btn{margin-left:auto}
+.wdue-chip{
+  display:inline-block;margin-left:6px;padding:0 6px;border-radius:12px;
+  background:var(--en);color:#fff;font-size:10.5px;font-weight:600;vertical-align:1px;
+}
+.word-grid .wcard.due{border-color:var(--en);box-shadow:0 0 0 1px var(--en) inset}
+.word-grid .wcard .next-rev{font-size:10.5px;color:var(--ink3);margin-top:2px}
+
+/* ==========================================================================
+   v2.5 补丁：阅读难度、章节筛选条、打印入口、模考遮罩、A4 纸卷
+   这一块是后来补的，前面已经写过的不重复。
+   ========================================================================== */
+
+/* --- 阅读列表卡片上的难度小字 --- */
+.rd-lv{
+  font-family:var(--serif);font-size:11.5px;color:var(--ink3);
+  border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+}
+
+/* --- 错题本「只看某一章」的筛选条 --- */
+.kp-filter{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:0 0 14px;padding:9px 13px;
+  background:var(--accent-soft);border:1px solid var(--accent);
+  border-radius:var(--r);font-size:13px;line-height:1.6;color:var(--ink);
+}
+.kp-filter b{color:var(--accent);font-weight:600}
+.kp-filter .btn{margin-left:auto;padding:5px 12px;font-size:12.5px}
+
+/* 可点的章节标签 */
+.tag.link{
+  border:1px solid var(--line);background:none;font:inherit;font-size:11.5px;
+  color:var(--ink2);cursor:pointer;appearance:none;
+  border-radius:6px;padding:1px 7px;
+}
+.tag.link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* --- 套卷列表上方的打印行 --- */
+.print-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:18px 0 4px;padding-top:14px;border-top:1px dashed var(--line2);
+}
+.print-bar .pb-t{
+  font-family:var(--serif);font-size:12px;color:var(--ink3);margin-right:2px;
+}
+.print-bar .btn{padding:5px 12px;font-size:12.5px}
+
+/* --- 模考结果页的按钮行 --- */
+.mock-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* --- 模考答题卡里按科分段的小标题 --- */
+.sh-head{
+  grid-column:1 / -1;margin:8px 0 2px;
+  font-family:var(--serif);font-size:12px;color:var(--ink3);
+  letter-spacing:.06em;text-align:left;padding-left:2px;
+}
+.sh-head:first-child{margin-top:0}
+
+/* ==========================================================================
+   A4 纸卷（js/export-paper.js）
+   屏幕上先藏起来，只有 window.print() 时才整页显示。
+   ========================================================================== */
+.paper-print{display:none}
+
+@media print{
+  /* A4 竖版，四周 15mm 够装订 */
+  @page{size:A4 portrait;margin:15mm 14mm}
+
+  /* 打印时只留纸卷，其余全部撤掉 */
+  body > *:not(#paper-print){display:none !important}
+  html,body{background:#fff !important;color:#000 !important;margin:0;padding:0}
+  #paper-print,.paper-print{
+    display:block !important;
+    font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+    font-size:10.5pt;line-height:1.75;color:#000;
+  }
+  .paper-print *{color:#000 !important;box-shadow:none !important}
+  .paper-print .pp-q,.paper-print .pp-sheet{page-break-inside:avoid}
+  .paper-print .pp-sec{page-break-after:avoid}
+
+  /* 把大标题和副标题排得像卷头 */
+  .pp-head{text-align:center;border-bottom:1.5pt solid #000;padding-bottom:6pt;margin-bottom:10pt}
+  .pp-title{font-size:16pt;font-weight:700;letter-spacing:.06em;margin:0 0 4pt}
+  .pp-sub{font-size:9.5pt;color:#333 !important;margin:0 0 8pt}
+  .pp-line{
+    display:flex;justify-content:space-between;gap:12pt;
+    font-size:9.5pt;color:#333 !important;
+  }
+  .pp-line span{flex:1;border-bottom:1pt solid #999;padding-bottom:1pt}
+  .pp-note{
+    font-size:9pt;color:#444 !important;margin:0 0 8pt;
+    border:1pt solid #bbb;padding:4pt 6pt;
+  }
+  .pp-sec{
+    font-size:11.5pt;font-weight:700;margin:12pt 0 6pt;
+    border-left:3pt solid #000;padding-left:6pt;
+  }
+  .pp-q{margin:0 0 9pt}
+  .pp-q-h{font-size:9pt;color:#444 !important;margin:0 0 1pt}
+  .pp-stem{font-size:10.5pt;margin:0 0 3pt;text-indent:0}
+  .pp-ch{font-size:9.5pt;color:#333 !important;margin:0 0 2pt}
+  .pp-opts{margin:0 0 0 1.5em;font-size:10.5pt}
+  .pp-opts div{margin:0 0 1pt}
+  .pp-opts.pp-judge{letter-spacing:.08em}
+  .pp-ans{
+    font-size:9pt;color:#000 !important;margin:2pt 0 0 1.5em;
+    border-left:2pt solid #000;padding-left:6pt;
+  }
+  .pp-ans b{font-weight:700}
+  .pp-sheet{margin:14pt 0 0;border-top:1pt dashed #666;padding-top:8pt}
+  .pp-sheet-h{font-size:10pt;font-weight:700;margin:0 0 4pt}
+  .pp-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3pt}
+  .pp-cell{display:flex;align-items:center;gap:2pt;font-size:8.5pt}
+  .pp-no{color:#444 !important;min-width:1.4em}
+  .pp-box{display:inline-block;width:11pt;height:11pt;border:0.8pt solid #000}
+  .pp-foot{
+    margin-top:12pt;border-top:1pt solid #000;padding-top:5pt;
+    font-size:8.5pt;color:#444 !important;text-align:center;
+  }
+}
+
+/* ==========================================================================
+   v2.5 补丁 之二：小测的新题型（多选 / 填空 / 判断）与错题本考点条
+   ========================================================================== */
+
+/* --- 多选 / 填空 / 判断 的小标签 --- */
+.tag.multi{background:#eef2fb;color:#31507d;border-color:#cfd9ea}
+.tag.fill{background:#f4f0e6;color:#6b5a34;border-color:#e3dac2}
+.tag.judge{background:#eaf3ee;color:#2f5a4c;border-color:#cddfd5}
+html[data-theme="dark"] .tag.multi{background:#1d2739;color:#9ab6e0;border-color:#2b3a52}
+html[data-theme="dark"] .tag.fill{background:#2a2519;color:#d3c191;border-color:#443a25}
+html[data-theme="dark"] .tag.judge{background:#1a2620;color:#8fd0b3;border-color:#2b3f36}
+
+/* 多选选中：和单选一样亮，但保留可再点的暗示 */
+.opt.multi.on{border-color:var(--ink);background:#fbf9f2}
+.opt.judge .k{font-size:16px;line-height:1;min-width:14px;text-align:center}
+
+/* --- 填空题输入框 --- */
+.fill-wrap{margin:14px 0 4px}
+.fill-in{
+  width:100%;box-sizing:border-box;
+  font-family:var(--serif);font-size:17px;color:var(--ink);
+  padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--card);outline:none;
+}
+.fill-in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fill-wrap .hint{margin:8px 2px 0}
+.multi-hint{margin:10px 2px 0}
+
+/* --- 错题本顶部「只看某一章」条里的标签样式在 v25.css 的 .kp-filter --- */

@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const ROOT=path.join(__dirname,'..','升本工坊-v3.5.0');
+const index=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+const list=[...index.matchAll(/src="js\/([\w-]+\.js)\?v=/g)].map(m=>m[1]).filter(f=>f.startsWith('data-'));
+const ctx={window:{},console,localStorage:{getItem:()=>null,setItem:()=>{}}};ctx.window.window=ctx.window;ctx.window.localStorage=ctx.localStorage;vm.createContext(ctx);
+list.forEach(f=>vm.runInContext(fs.readFileSync(path.join(ROOT,'js',f),'utf8'),ctx,{filename:f}));
+const W=ctx.window,ET=W.EN_TYPE;
+['cloze','seven','dialog','proof','bank','write'].forEach(k=>console.log(k+': '+(ET[k]||[]).map(x=>x.title).join(' | ')));
+const P=W.READ_DATA.passages||[];
+console.log('无题篇:', P.filter(p=>!(p.qs||[]).length).map(p=>p.title).join(' | '));

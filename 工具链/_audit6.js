@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const SITE=path.join(__dirname,'..','升本工坊-v3.5.0');
+const ctx={window:{},console};ctx.window.window=ctx.window;vm.createContext(ctx);
+['data-read.js','data-en.js'].forEach(f=>vm.runInContext(fs.readFileSync(path.join(SITE,'js',f),'utf8'),ctx,{filename:f}));
+const R=ctx.window.READ_DATA.passages||[], E=ctx.window.EN_DATA;
+console.log('阅读篇数 '+R.length);
+R.forEach(p=>console.log('  '+(p.type||'?')+' | '+(p.title||'').slice(0,28)+' | 题'+((p.qs||[]).length)));
+console.log('\n语法专题 '+E.grammar.length);
+E.grammar.forEach(g=>console.log('  '+(g.name||'')+'  要点'+((g.points||g.items||[]).length)));
+console.log('\n翻译句型 '+E.patterns.length+'   作文模板 '+E.templates.length);
+E.templates.forEach(t=>console.log('  模板: '+(t.name||t.title||'')));

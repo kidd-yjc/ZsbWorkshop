@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const ROOT=path.join(__dirname,'..','升本工坊-v3.5.0');
+const ctx={window:{},console,localStorage:{getItem:()=>null,setItem:()=>{}}};ctx.window.window=ctx.window;ctx.window.localStorage=ctx.localStorage;vm.createContext(ctx);
+const src=fs.readFileSync(path.join(ROOT,'js','data-read.js'),'utf8');
+vm.runInContext(src,ctx,{filename:'data-read.js'});
+const P=ctx.window.READ_DATA.passages;
+const withQ=P.find(p=>(p.qs||[]).length);
+console.log('passage keys',Object.keys(withQ).join(','));
+console.log('q keys',Object.keys(withQ.qs[0]).join(','));
+console.log(JSON.stringify(withQ.qs[0],null,1));
+console.log('--- no-q passage sample');
+const no=P.find(p=>!(p.qs||[]).length);
+console.log('keys',Object.keys(no).join(','),'id',no.id,'len',(no.text||'').length);
+console.log((no.text||'').slice(0,300));

@@ -1,0 +1,12 @@
+global.window = {};
+require("../升本工坊-v3.5.0/js/data-pet.js");
+const D = window.PET_DATA;
+console.log("顶层字段:", Object.keys(D).join(", "));
+console.log("");
+console.log("persona 场景:");
+Object.keys(D.persona || {}).forEach(k => console.log("  " + k + " : " + D.persona[k].length + " 条"));
+console.log("");
+console.log("lines:", Object.keys(D.lines || {}).map(k => k + "(" + D.lines[k].length + ")").join(" "));
+console.log("tapLines:", Object.keys(D.tapLines || {}).map(k => k + "(" + D.tapLines[k].length + ")").join(" "));
+console.log("diaryLines:", Object.keys(D.diaryLines || {}).map(k => k + "(" + D.diaryLines[k].length + ")").join(" "));
+console.log("数组字段:", Object.keys(D).filter(k => Array.isArray(D[k])).map(k => k + "(" + D[k].length + ")").join(" "));

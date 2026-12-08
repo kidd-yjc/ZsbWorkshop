@@ -1,0 +1,174 @@
+/* ===== v3.3 · 学习胶囊（参考音乐岛的灵动岛）=====
+   一颗药丸，折叠时只报今天的账；点开滑出四格简报和三个入口。
+   玻璃质感用 CSS 模拟：backdrop-filter + 内高光 + 细边，
+   不引 Liquidglass.js 那套 WebGL（363KB，低端机会掉帧）。 */
+
+.cap-wrap{
+  position:sticky;top:0;z-index:60;
+  display:flex;justify-content:center;
+  padding:8px 12px 6px;
+  pointer-events:none;
+  transition:padding .2s ease;
+}
+.cap-wrap.scrolled{padding:6px 12px 4px}
+
+.cap-pill{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:9px;
+  height:40px;padding:0 14px 0 8px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.92), rgba(255,255,255,.62)),
+    radial-gradient(120% 140% at 0% 0%, rgba(226,236,245,.9), transparent 60%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 8px 24px -14px rgba(52,48,40,.45),
+    0 2px 8px -4px rgba(52,48,40,.18);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.32,.72,0,1), box-shadow .2s, height .2s;
+}
+.cap-pill:active{transform:scale(.97)}
+.cap-pill:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 30px -14px rgba(52,48,40,.55)}
+
+/* 进度环 */
+.cap-ring{
+  position:relative;width:26px;height:26px;flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(#5b8f6a calc(var(--p,0) * 1%), rgba(120,130,120,.18) 0);
+  display:grid;place-items:center;
+}
+.cap-ring::after{
+  content:'';position:absolute;inset:3px;border-radius:50%;
+  background:linear-gradient(160deg,#fff,#f7f5ef);
+  box-shadow:0 1px 2px rgba(0,0,0,.06) inset;
+}
+.cap-ring i{
+  position:relative;z-index:1;font-style:normal;
+  font-size:9.5px;font-weight:700;color:#4a6b52;letter-spacing:-.02em;
+}
+.cap-pill.done .cap-ring{background:conic-gradient(#3f8f4f 100%, #3f8f4f 0)}
+
+.cap-txt{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.cap-txt b{font-size:13px;font-weight:700;color:var(--ink,#33302a);letter-spacing:.01em}
+.cap-txt em{font-style:normal;font-size:10.5px;color:var(--ink3,#8c8477);margin-top:1px}
+
+.cap-arrow{
+  width:14px;height:14px;flex:0 0 auto;opacity:.45;
+  transition:transform .24s cubic-bezier(.32,.72,0,1);
+}
+.cap-wrap.open .cap-arrow{transform:rotate(180deg)}
+
+/* 有账没结时轻微呼吸：不闪，只呼气 */
+@keyframes capBreath{
+  0%,100%{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px -14px rgba(52,48,40,.45)}
+  50%{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 26px -10px rgba(120,150,120,.55)}
+}
+.cap-pill.breath{animation:capBreath 3.6s ease-in-out infinite}
+
+/* 展开面板 */
+.cap-panel{
+  pointer-events:auto;
+  position:absolute;top:calc(100% - 2px);left:50%;transform:translateX(-50%) translateY(-6px);
+  width:min(420px, calc(100vw - 24px));
+  padding:14px 14px 12px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:20px;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,.97), rgba(252,250,246,.92)),
+    radial-gradient(120% 120% at 100% 0%, rgba(226,236,245,.7), transparent 58%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 24px 50px -26px rgba(48,44,36,.55),
+    0 4px 14px -8px rgba(48,44,36,.25);
+  backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  opacity:0;visibility:hidden;
+  transition:opacity .2s ease, transform .26s cubic-bezier(.32,.72,0,1), visibility .2s;
+}
+.cap-wrap.open .cap-panel{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.cap-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.cap-head b{font-family:var(--serif,#Georgia),serif;font-size:15px;color:var(--ink,#33302a)}
+.cap-head span{font-size:11.5px;color:var(--ink3,#8c8477)}
+
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.cap-cell{
+  padding:9px 6px;text-align:center;border-radius:12px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(232,226,214,.9);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
+}
+.cap-cell b{display:block;font-family:var(--serif,#Georgia),serif;font-size:17px;line-height:1.15;color:var(--ink,#33302a)}
+.cap-cell span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3,#8c8477)}
+.cap-cell.warn b{color:#a4603f}
+
+.cap-line{margin:0 0 12px;font-size:12.5px;line-height:1.75;color:var(--ink2,#6b6357)}
+.cap-line b{color:var(--ink,#33302a)}
+
+.cap-acts{display:flex;gap:7px}
+.cap-acts .btn{flex:1;justify-content:center;font-size:13px;padding:9px 10px}
+
+/* 遮罩：点空白收起 */
+.cap-scrim{
+  position:fixed;inset:0;z-index:59;background:rgba(30,28,24,.06);
+  opacity:0;visibility:hidden;transition:opacity .2s, visibility .2s;
+  backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);
+}
+.cap-scrim.on{opacity:1;visibility:visible}
+
+@media (max-width:560px){
+  .cap-pill{height:38px}
+  .cap-grid{gap:6px}
+  .cap-cell b{font-size:16px}
+}
+
+/* 深色模式
+   v3.6.0：这里原来写的是 html.dark / body.dark —— 站点从来不加这个类，
+   features.js 写的是 html[data-theme="dark"]，所以下面几条深色规则一次都没生效过，
+   深色下胶囊一直是白底 + var(--ink) 的浅米字，整块文字糊在背景里。 */
+html[data-theme="dark"] .cap-pill{
+  border-color:rgba(255,255,255,.12);
+  background:linear-gradient(160deg, rgba(44,42,48,.92), rgba(30,29,34,.78));
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 8px 24px -14px rgba(0,0,0,.7);
+}
+html[data-theme="dark"] .cap-txt b{color:#f0ebe4}
+html[data-theme="dark"] .cap-txt em{color:#a9a2ae}
+html[data-theme="dark"] .cap-ring::after{background:linear-gradient(160deg,#2b2830,#232128)}
+html[data-theme="dark"] .cap-ring i{color:#9fc4ae}
+html[data-theme="dark"] .cap-panel{
+  border-color:rgba(255,255,255,.12);
+  background:linear-gradient(165deg, rgba(40,38,44,.97), rgba(28,27,32,.93));
+}
+html[data-theme="dark"] .cap-cell{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .cap-cell b{color:#f0ebe4}
+html[data-theme="dark"] .cap-cell span{color:#a9a2ae}
+html[data-theme="dark"] .cap-head b{color:#f0ebe4}
+html[data-theme="dark"] .cap-line{color:#b7afa2}
+html[data-theme="dark"] .cap-line b{color:#f0ebe4}
+
+/* ===== v3.3 · 搜索历史（参考音乐岛的 readHist/pushHist）===== */
+.shist{margin:0 0 4px}
+.shist .sgrp{display:flex;align-items:center;justify-content:space-between;padding-right:12px}
+.sclr{
+  border:0;background:none;padding:2px 6px;border-radius:6px;
+  font-size:11.5px;color:var(--ink3);cursor:pointer;
+}
+.sclr:hover{color:var(--ink);background:rgba(120,110,95,.08)}
+.stags{display:flex;flex-wrap:wrap;gap:7px;padding:2px 12px 10px}
+.stag{
+  border:1px solid rgba(226,218,203,.95);
+  background:rgba(255,255,255,.8);
+  color:var(--ink2,#6b6357);
+  border-radius:999px;padding:6px 12px;
+  font-size:12.5px;line-height:1;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
+  transition:transform .14s, border-color .16s, color .16s;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.stag:hover{border-color:rgba(150,170,150,.85);color:var(--ink)}
+.stag:active{transform:scale(.96)}
+.stag.ghost{background:transparent;border-style:dashed;color:var(--ink3)}
+html[data-theme="dark"] .stag{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#cfc7ba}
+html[data-theme="dark"] .stag.ghost{background:transparent}

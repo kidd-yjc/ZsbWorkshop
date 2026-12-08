@@ -1,0 +1,40 @@
+/* 今日三题（v3.11.2） */
+.daily-panel { border: 1px solid var(--line); }
+.daily-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin: 2px 0 12px;
+  font-size: 13.5px; color: var(--ink2);
+}
+.daily-bar b { color: var(--ink); font-size: 15px; }
+.daily-done { color: var(--ok, #2f7d4f); font-weight: 500; }
+.daily-q {
+  border: 1px solid var(--line); border-radius: 11px;
+  padding: 12px 13px; margin-bottom: 10px; background: var(--card);
+}
+.daily-qh { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+.daily-tag {
+  font-size: 11.5px; padding: 2px 7px; border-radius: 6px;
+  background: var(--soft, rgba(0,0,0,.05)); color: var(--ink2);
+}
+.daily-ch { font-size: 11.5px; color: var(--ink3); }
+.daily-stem { font-size: 14.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink); }
+.daily-opts { display: grid; gap: 7px; }
+.daily-opt {
+  text-align: left; font-size: 13.5px; line-height: 1.5;
+  padding: 9px 11px; border-radius: 9px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  transition: .15s;
+}
+.daily-opt:hover:not([disabled]) { border-color: var(--accent); }
+.daily-opt[disabled] { cursor: default; opacity: .85; }
+.daily-opt.ok { border-color: var(--ok, #2f7d4f); background: rgba(47,125,79,.08); }
+.daily-opt.bad { border-color: var(--bad, #b5413a); background: rgba(181,65,58,.08); }
+.daily-fb { font-size: 13px; font-weight: 500; margin: 9px 0 0; }
+.daily-fb.ok { color: var(--ok, #2f7d4f); }
+.daily-fb.bad { color: var(--bad, #b5413a); }
+.daily-exp { font-size: 13px; line-height: 1.65; color: var(--ink2); margin: 5px 0 0; }
+.daily-sun {
+  margin-top: 4px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(0,0,0,.035); font-size: 13px; color: var(--ink2);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}

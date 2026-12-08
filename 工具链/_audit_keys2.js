@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const ROOT=path.join(__dirname,'..','升本工坊-v3.5.0');
+const index=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+const list=[...index.matchAll(/src="js\/([\w-]+\.js)\?v=/g)].map(m=>m[1]).filter(f=>f.startsWith('data-'));
+const ctx={window:{},console,localStorage:{getItem:()=>null,setItem:()=>{}}};ctx.window.window=ctx.window;ctx.window.localStorage=ctx.localStorage;vm.createContext(ctx);
+list.forEach(f=>vm.runInContext(fs.readFileSync(path.join(ROOT,'js',f),'utf8'),ctx,{filename:f}));
+const W=ctx.window;
+const P=W.READ_DATA.passages||[];
+console.log('阅读篇数',P.length);
+P.forEach(p=>console.log('  '+(p.title||p.id)+'  题 '+((p.qs||p.questions||[]).length)+'  词 '+(p.text||'').length));
+console.log('PRO', Object.keys(W.PRO_DATA).map(k=>k+':'+W.PRO_DATA[k].length).join(' '));
+console.log('EXAM', W.EXAM_DATA.map(e=>e.name||e.title||e.id).join(' | '));
+console.log('CS_EX', Object.keys(W.CS_EX).map(k=>k+':'+((W.CS_EX[k]||[]).length)).join(' '));
+console.log('EN_EX', Object.keys(W.EN_EX).map(k=>k+':'+((W.EN_EX[k]||[]).length)).join(' '));
+console.log('MATH chapters', (W.MATH_DATA.chapters||[]).length, 'formulas', (W.MATH_DATA.formulas||[]).length);

@@ -1,0 +1,279 @@
+/* 升本工坊 v3.6.0 · 深色主题总修正 + 通用输入框
+   ------------------------------------------------------------------
+   为什么单独一个文件：
+   v3.2 的复盘 / 提醒组件把深色写在 @media (prefers-color-scheme: dark) 里，
+   但站点主题是 features.js 用 html[data-theme] 手动切的（默认 light，永远会写这个属性）。
+   「系统浅色 + 用户在设置里切深色」时，那一整块深色覆盖一条都不生效，
+   而 CSS 变量已经反转（--ink 从 #211f1b 变成 #ece6db），
+   于是出现浅粉底 + 浅米字、纯白底 + 浅灰字这种「看不见」的组合。
+   这里统一改成 html[data-theme="dark"]，并把当年漏掉的组件补齐。
+
+   配色沿用 v3.2 那套暗色：
+     面   #1d1b20 / #1e1b21      次级面 #232128      边框 #2e2b33 / #35313a
+     主文 #f0e9e0 / #ece6db      次文   #b7afa2      弱文 #877f74
+     主色 #e2795f                玫瑰   #e8b9c6      苔绿 #9fc4ae
+   ------------------------------------------------------------------ */
+
+/* ================= 0. 通用输入框（浅色也要） =================
+   以前只有 input[type=text] / input[type=search] 这些属性选择器有样式，
+   diary.js 里的两个框写的是 <input class="input"> —— 没写 type 属性，
+   一个选择器都不匹配，拿到的是浏览器默认控件：实测高度只有 21px、无内边距、无边框，
+   手指基本点不进去，看起来就像「写不了日记」。改成类选择器兜住所有情况。 */
+.input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+input.input,
+textarea.input,
+select.input{
+  display:block;width:100%;box-sizing:border-box;
+  min-height:42px;padding:10px 13px;
+  border:1px solid var(--line2,#e3ddd0);border-radius:11px;
+  background:#fff;color:var(--ink,#33302a);
+  font-family:inherit;font-size:14px;line-height:1.5;
+  -webkit-appearance:none;appearance:none;
+}
+.input:focus,
+input.input:focus,
+textarea.input:focus,
+select.input:focus{
+  outline:none;border-color:#c3a98c;
+  box-shadow:0 0 0 3px rgba(156,59,43,.10);
+}
+.input::placeholder,
+input.input::placeholder{color:#a89f90;font-size:13px}
+
+/* 日记里的两个框单独再抬一点高度，键盘弹起时更好点 */
+#dg-stuck,#dg-next{min-height:44px;font-size:14.5px}
+
+/* ================= 1. 表单控件（深色） ================= */
+/* 注意：这里的 :not() 个数必须和上面第 0 节的浅色规则一致（4 个）。
+   :not() 里的属性选择器是算权重的，少一个就会被 .input 的 #fff 反压回去——
+   表现就是深色下输入框还是纯白底，配 --ink 的浅米字，一个字都看不见。 */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .input{
+  background:#26222a;border-color:#3a3440;color:#ece6db;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] .input::placeholder{color:#736b73}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] .input:focus{
+  border-color:#7d6370;box-shadow:0 0 0 3px rgba(226,121,95,.16);
+}
+/* 日历类原生控件的小图标在深色下是黑的，反一下 */
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator{
+  filter:invert(.82);
+}
+
+/* ================= 2. 通用药丸：单词页筛选、会 / 模糊 =================
+   截图里那一排「全部 / 今天复习 / 没标记 / 模糊 / 已掌握」和「会 / 模糊」都是纯白底，
+   因为 .chip 和 .mark button 的 background 写死 #fff，没走变量。 */
+html[data-theme="dark"] .chip{
+  background:#232128;border-color:#35313a;color:#b7afa2;
+}
+html[data-theme="dark"] .chip:hover{border-color:#544c58;color:#ece6db}
+html[data-theme="dark"] .chip.on{
+  background:#ece6db;border-color:#ece6db;color:#151318;font-weight:700;
+}
+html[data-theme="dark"] .mark button{
+  background:#232128;border-color:#35313a;color:#9a9288;
+}
+html[data-theme="dark"] .mark button:hover{border-color:#544c58;color:#ece6db}
+html[data-theme="dark"] .mark button[data-on="1"]{
+  background:#ece6db;border-color:#ece6db;color:#151318;font-weight:700;
+}
+html[data-theme="dark"] .mark button[data-on="1"].is-fuzzy{
+  background:#c39a4a;border-color:#c39a4a;color:#1a1712;
+}
+html[data-theme="dark"] .srs-word-bar{
+  background:#241f27;border-color:#35313a;
+}
+
+/* ================= 3. 学习小屋三页签 ================= */
+html[data-theme="dark"] .pet-tabs{
+  background:#1d1b20;border-color:#2e2b33;
+}
+html[data-theme="dark"] .pet-tab{color:#a9a2ae}
+html[data-theme="dark"] .pet-tab:hover{background:#26232b}
+html[data-theme="dark"] .pet-tab.on{
+  background:linear-gradient(160deg,#3d2c33,#2b2a30);
+  color:#f6efe6;
+  box-shadow:inset 0 0 0 1px #4c3a43, 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ================= 4. 每日简报 ================= */
+html[data-theme="dark"] .br-strip{
+  background:radial-gradient(120% 100% at 100% 0%, rgba(60,72,84,.5), transparent 62%), #1d1b20;
+  border-color:#2e2b33;
+}
+html[data-theme="dark"] .br-left b{color:#f0e9e0}
+html[data-theme="dark"] .br-tag{background:#2b3d33;color:#9fc4ae}
+html[data-theme="dark"] .br-text{color:#a9a2ae}
+html[data-theme="dark"] .br-facts b{color:#f0e9e0}
+html[data-theme="dark"] .br-go{color:#6f6760}
+
+/* ================= 5. 复盘 / 日记 ================= */
+html[data-theme="dark"] .dg-row>span,
+html[data-theme="dark"] .dg-row>label{color:#9a9288}
+html[data-theme="dark"] .dg-chip{
+  background:#232128;border-color:#35313a;color:#b7afa2;
+}
+html[data-theme="dark"] .dg-chip:hover{border-color:#544c58}
+html[data-theme="dark"] .dg-chip.on{
+  background:#3a2b31;border-color:#6b4553;color:#e8b9c6;font-weight:600;
+}
+html[data-theme="dark"] .dg-chip.mood.on{
+  background:#2b3d33;border-color:#4b6b57;color:#9fc4ae;
+}
+html[data-theme="dark"] .dg-cal .cell{
+  background:#232128;color:#a9a2ae;
+}
+html[data-theme="dark"] .dg-cal .cell.pad,
+html[data-theme="dark"] .dg-cal .cell.future{background:transparent;color:#5d5650}
+html[data-theme="dark"] .dg-cal .cell.lv1{background:#26302a}
+html[data-theme="dark"] .dg-cal .cell.lv2{background:#2c3d32}
+html[data-theme="dark"] .dg-cal .cell.lv3{background:#35513f;color:#dbeadf}
+html[data-theme="dark"] .dg-cal .cell.lv4{background:#436b52;color:#e6f0e8}
+html[data-theme="dark"] .dg-cal .cell.today{box-shadow:inset 0 0 0 1.5px #d98ba0}
+html[data-theme="dark"] .dg-cal .cell.sel{box-shadow:inset 0 0 0 2px #9fc4ae}
+html[data-theme="dark"] .dg-cal .cell .dot{background:#e0a0b2}
+html[data-theme="dark"] .dg-cal-tip,
+html[data-theme="dark"] .dg-foot{color:#7d756c}
+html[data-theme="dark"] .dg-reply{
+  background:#2a2226;border-left-color:#8c5a6b;color:#d7b8c2;
+}
+html[data-theme="dark"] .dg-line span{color:#ece6db}
+html[data-theme="dark"] .dg-wcol i{background:#33463a}
+html[data-theme="dark"] .dg-wcol.today i{background:#d98ba0}
+html[data-theme="dark"] .dg-wlog{border-top-color:#2e2b33}
+html[data-theme="dark"] .dg-crisis{background:rgba(8,7,9,.72)}
+html[data-theme="dark"] .dg-crisis-card{
+  background:#1d1b20;border-color:#2e2b33;
+}
+html[data-theme="dark"] .dg-crisis-card h3{color:#f0e9e0}
+html[data-theme="dark"] .dg-crisis-card p,
+html[data-theme="dark"] .dg-crisis-card ul{color:#b9b2bd}
+html[data-theme="dark"] .dg-crisis-card ul b{color:#e8a0b2}
+
+/* 保存按钮：以前是 .btn 裸样式（透明底 + 淡边框），深色下跟禁用态分不出来 */
+.dg-acts .btn[data-dg="save"]{
+  background:linear-gradient(160deg,#a8503f,#8c3b2b);
+  border-color:transparent;color:#fff;font-weight:700;
+  box-shadow:0 8px 20px -12px rgba(140,59,43,.9);
+}
+.dg-acts .btn[data-dg="save"]:hover{
+  background:linear-gradient(160deg,#b85a48,#9a4432);
+}
+html[data-theme="dark"] .dg-acts .btn[data-dg="save"]{
+  background:linear-gradient(160deg,#e2795f,#c2604a);
+  color:#1a1210;
+}
+html[data-theme="dark"] .dg-acts .btn[data-dg="del"],
+html[data-theme="dark"] .dg-acts .btn.ghost{
+  background:#221e26;border-color:#35313a;color:#b7afa2;
+}
+
+/* ================= 6. 提醒页 ================= */
+html[data-theme="dark"] .rm-switch{background:#3a353f}
+html[data-theme="dark"] .rm-switch.on{background:#4f7a5e}
+html[data-theme="dark"] .rm-switch i{background:#ece6db}
+html[data-theme="dark"] .rm-time,
+html[data-theme="dark"] .rm-form .input{
+  background:#232128;border-color:#35313a;color:#f0e9e0;
+}
+html[data-theme="dark"] .rm-main b{color:#f0e9e0}
+html[data-theme="dark"] .rm-row:not(.on) .rm-main b{color:#7d756c}
+html[data-theme="dark"] .rm-main em{color:#8b8378}
+html[data-theme="dark"] .rm-del{color:#6f6760}
+html[data-theme="dark"] .rm-del:hover{background:#3a2426;color:#e0a0a0}
+html[data-theme="dark"] .rm-row{border-top-color:#2e2b33}
+html[data-theme="dark"] .rm-card{background:#1d1b20}
+html[data-theme="dark"] .rm-body{color:#f0e9e0}
+html[data-theme="dark"] .rm-title{color:#e8b9c6}
+html[data-theme="dark"] .rm-acts{border-color:#2e2b33}
+html[data-theme="dark"] .rm-btn{background:#8c4a5e;color:#fff}
+html[data-theme="dark"] .rm-btn.ghost{background:#2c2129;color:#e8b9c6}
+html[data-theme="dark"] .rm-ava{background:#3a2b31}
+
+/* ================= 7. AI 晚间点评 ================= */
+html[data-theme="dark"] .an-saved,
+html[data-theme="dark"] .an-stat,
+html[data-theme="dark"] .an-review{
+  background:#1d1b20;border-color:#2e2b33;
+}
+html[data-theme="dark"] .an-tag{background:#22303a;color:#9dc0d6}
+html[data-theme="dark"] .an-tag.off{background:#26232b;color:#877f74}
+html[data-theme="dark"] .an-sheet{background:#1d1b20;border-color:#2e2b33}
+html[data-theme="dark"] .an-x,
+html[data-theme="dark"] .an-mini{background:#232128;border-color:#35313a;color:#b7afa2}
+html[data-theme="dark"] .an-foot input{background:#232128;border-color:#35313a;color:#f0e9e0}
+html[data-theme="dark"] .an-msg.me span{background:#22303a;color:#cfe2ee}
+html[data-theme="dark"] .an-msg.pet span{background:#26232b;color:#ece6db}
+html[data-theme="dark"] .an-err{background:#2e1f1c;border-color:#4a2f29;color:#e8a08c}
+html[data-theme="dark"] .an-head b{color:#f0e9e0}
+
+/* ================= 8. 通用按钮在深色下别发白 ================= */
+html[data-theme="dark"] .btn{
+  background:#232128;border-color:#35313a;color:#ece6db;
+}
+html[data-theme="dark"] .btn:hover{background:#2b2630}
+html[data-theme="dark"] .btn.ghost{
+  background:transparent;border-color:#35313a;color:#b7afa2;
+}
+html[data-theme="dark"] .btn.primary{
+  background:#ece6db;border-color:#ece6db;color:#151318;
+}
+
+/* ================= 9. 单词卡里的白底小块 ================= */
+html[data-theme="dark"] .w-play,
+html[data-theme="dark"] .w-say,
+html[data-theme="dark"] .w-ex-play{
+  background:#232128;border-color:#35313a;color:#b7afa2;
+}
+html[data-theme="dark"] .w-say:hover,
+html[data-theme="dark"] .w-play:hover{background:#2b2630;color:#ece6db}
+html[data-theme="dark"] .note-ta{background:#232128;border-color:#35313a;color:#ece6db}
+
+/* ================= 10. 安静时段表单（v3.6.0） ================= */
+.rm-quiet-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 10px}
+.rm-q-fields{display:flex;gap:10px;flex:1 1 auto;min-width:0}
+.rm-q-fields.off{opacity:.4}
+.rm-q-fields label{display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0}
+.rm-q-fields label span{font-size:12.5px;color:var(--ink3,#8c8477);flex:0 0 auto}
+.rm-q-fields .input{flex:1 1 auto;min-width:0;padding:8px 10px;min-height:38px;font-size:13.5px}
+.rm-q-acts{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.rm-q-acts .btn{padding:8px 16px;font-size:13px;min-height:38px}
+@media (max-width:560px){
+  .rm-q-fields{flex:1 1 100%}
+  .rm-q-acts{flex:1 1 100%;justify-content:flex-end}
+}
+html[data-theme="dark"] .rm-q-fields label span{color:#9a9288}
+
+/* ================= v3.6.1 日记输入框聚焦（真机软键盘） =================
+   安卓 WebView 弹键盘时只把可视区压矮，不会把焦点框带进视野，
+   「卡在哪了 / 明天一件事」两个框会有一半压在键盘底下 ——
+   点得到、光标在闪，但人看不见自己打的字，体感就是「写不了」。
+   diary.js 里 focus 后 320ms 滚动到中间，这里给滚动留余量、把聚焦态画明显。 */
+#dg-stuck,
+#dg-next{
+  scroll-margin-top:96px;
+  scroll-margin-bottom:150px;
+}
+/* 用 .is-focus 而不是 :focus —— headless 里 document.hasFocus() 是 false，
+   :focus 伪类根本不套样式，测不出效果；JS 加类则两边表现一致。 */
+#dg-stuck.is-focus,
+#dg-next.is-focus{
+  outline:none;
+  border-color:#c9793f;
+  background:#fffdf8;
+  box-shadow:0 0 0 3px rgba(201,121,63,.16);
+}
+html[data-theme="dark"] #dg-stuck.is-focus,
+html[data-theme="dark"] #dg-next.is-focus{
+  background:#2a2630;
+  border-color:#d98ba0;
+  box-shadow:0 0 0 3px rgba(217,139,160,.22);
+}

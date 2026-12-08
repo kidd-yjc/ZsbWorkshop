@@ -1,0 +1,156 @@
+/* 升本工坊 v3.13.0
+   ------------------------------------------------------------------
+   1) 日记：全屏写作页（照参考图做的：日期头 / 大输入框 / 字数 / 图片 /
+      分类胶囊 / 心情四档 / 天气四种 / 底部自动记录条）
+   2) 函数画板：横屏双栏（左输入右图像）、刻度两位小数、交点标注
+   全部只用 CSS 变量，深色模式跟着主题走，不再出现白底白字。 */
+
+/* ---------- 日记：入口卡 ---------- */
+.dg-launch .dg-lhint{margin:0 0 12px;font-size:13px;line-height:1.8;color:var(--ink2)}
+.dg-launch .dg-lpre{
+  margin:0 0 10px;padding:12px 14px;border-radius:12px;background:var(--soft,rgba(0,0,0,.035));
+  font-size:13.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;
+}
+.dg-launch .dg-lmeta{font-size:11.5px;color:var(--ink3);margin:0 0 12px}
+.dg-launch .dg-lbtn{width:100%}
+
+/* ---------- 日记：全屏写作页 ---------- */
+.dg-write{
+  position:fixed;inset:0;z-index:120;
+  display:flex;flex-direction:column;
+  background:var(--paper,#fbf7ee);
+  color:var(--ink);
+  animation:dgw-in .18s ease-out;
+}
+.dg-write.dg-hide{display:none}
+@keyframes dgw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.dgw-head{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper,#fbf7ee);
+}
+.dgw-head b{
+  flex:1 1 auto;text-align:center;font-size:15px;font-weight:700;letter-spacing:.02em;
+}
+.dgw-head b em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink3);margin-left:5px}
+.dgw-ic{
+  appearance:none;border:0;background:transparent;color:var(--ink2);
+  width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.dgw-ic:active{background:var(--line2,rgba(0,0,0,.05))}
+.dgw-ok{font-size:18px;color:var(--accent)}
+
+.dgw-body{
+  flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 16px 28px;
+}
+.dgw-ta{
+  width:100%;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:15.5px;line-height:1.9;resize:none;outline:none;
+  min-height:38vh;padding:2px 0;
+}
+.dgw-ta::placeholder{color:var(--ink3)}
+.dgw-count{text-align:right;font-size:11.5px;color:var(--ink3);margin:2px 0 16px}
+
+.dgw-sec{margin:0 0 18px}
+.dgw-sec.dg-slim{
+  padding-top:14px;border-top:1px dashed var(--line);
+}
+.dgw-h{
+  font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.06em;margin:0 0 9px;
+}
+.dgw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dgw-chip{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;
+  padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  transition:border-color .16s ease,color .16s ease,background .16s ease;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.dgw-chip i{font-style:normal;font-size:13px;line-height:1}
+.dgw-chip.on{
+  border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft,rgba(156,59,43,.09));font-weight:600;
+}
+.dgw-chip.add{border-style:dashed;color:var(--ink3)}
+.dgw-in{width:100%;margin-top:9px}
+
+.dgw-imgs{display:flex;flex-wrap:wrap;gap:10px}
+.dgw-img{position:relative;display:block;width:86px;height:86px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.dgw-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dgw-img button{
+  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.52);color:#fff;font-size:13px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.dgw-add{
+  width:86px;height:86px;border-radius:12px;cursor:pointer;
+  border:1px dashed var(--line);background:transparent;color:var(--ink3);
+  font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+
+.dgw-foot{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px);
+  border-top:1px solid var(--line);background:var(--paper,#fbf7ee);
+  font-size:12px;color:var(--ink3);
+}
+.dgw-sw{
+  appearance:none;cursor:pointer;font:inherit;font-size:11.5px;
+  min-width:46px;padding:5px 0;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);
+}
+.dgw-sw.on{border-color:var(--accent);color:#fff;background:var(--accent)}
+
+/* 读日记时的正文与标签 */
+.dg-readtext{
+  margin:0 0 10px;padding:12px 14px;border-radius:12px;
+  background:var(--soft,rgba(0,0,0,.035));
+  font-size:13.5px;line-height:1.9;color:var(--ink);white-space:pre-wrap;
+}
+.dg-readtags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.dg-readtags span{
+  font-size:11.5px;padding:4px 10px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink2);
+}
+
+/* ---------- 函数画板：横屏双栏 ---------- */
+/* 竖屏：图像在上、公式在下（照旧）；横屏：左边公式输入、右边整块画布 */
+.plot-wrap{display:grid;grid-template-areas:"cv" "side";grid-template-columns:1fr;gap:12px}
+.plot-wrap .plot-canvas-box{grid-area:cv}
+.plot-wrap .plot-side{grid-area:side;min-width:0}
+.plot-canvas-box canvas{display:block;width:100%}
+
+.plot-ints{display:flex;flex-direction:column;gap:6px}
+.plot-int-row{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;
+  padding:7px 10px;border-radius:9px;background:var(--soft,rgba(0,0,0,.035));
+}
+.plot-int-row i{width:9px;height:9px;border-radius:50%;flex:none}
+.plot-int-row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.plot-int-row span{font-size:11px;color:var(--ink3);margin-left:auto}
+
+@media (orientation:landscape) and (min-aspect-ratio:1/1){
+  /* 横屏时整块画板占满一屏：上面那段 hero 标题在白占地方，和手机横屏抢高度，直接收起来 */
+  .hero-plot{display:none}
+  .plot-wrap{
+    grid-template-areas:"side cv";
+    grid-template-columns:minmax(240px,36%) 1fr;
+    grid-template-rows:calc(100vh - 148px);
+  }
+  .plot-wrap .plot-side{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:6px;max-height:100%}
+  .plot-wrap .plot-canvas-box{height:100%;min-height:0;overflow:hidden}
+  /* 横屏左边只有 300px 宽，交点列表改成两列，两个交点不用滚动就能同时看到 */
+  .plot-ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plot-int-row span{display:none}
+}
+/* ---------- 函数画板：系数滑杆（v3.13.1） ---------- */
+.plot-params{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft,rgba(0,0,0,.035))}
+.plot-params-h{font-size:11.5px;color:var(--ink3);margin-bottom:6px}
+.plot-param{display:flex;align-items:center;gap:9px;margin-top:6px}
+.plot-param b{width:14px;flex:none;font-size:12.5px;color:var(--ink);font-style:italic}
+.plot-param input[type=range]{flex:1;min-width:0;height:22px;accent-color:var(--accent)}
+.plot-param em{width:40px;flex:none;text-align:right;font-size:12px;font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums}

@@ -1,0 +1,109 @@
+/* ===== v3.5 · 本地音乐 =====
+   榜单 / 收藏 / 本地 三个页签，本地曲库的空态、添加、删除，
+   以及没有封面时的音符占位。
+   配色沿用宣纸暖色，深色照 .dark 覆盖。 */
+
+/* ---------- 页签 ---------- */
+.mu-tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.mu-tab{
+  flex:0 0 auto;height:32px;padding:0 15px;border-radius:999px;
+  border:1px solid rgba(226,218,203,.95);background:rgba(255,255,255,.72);
+  font-size:12.5px;color:var(--ink3,#8c8477);cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.mu-tab:hover{border-color:rgba(150,170,150,.9);color:var(--ink2,#6b6357)}
+.mu-tab.on{background:#4a6b52;border-color:#4a6b52;color:#fff;font-weight:600}
+
+/* ---------- 添加按钮 ---------- */
+.ml-add{
+  flex:0 0 auto;height:38px;padding:0 15px;border-radius:10px;border:0;
+  background:#4a6b52;color:#fff;font-size:13px;font-weight:600;cursor:pointer;
+  box-shadow:0 4px 12px -7px rgba(74,107,82,.9);
+}
+.ml-add:hover{background:#3f5c46}
+.ml-add:active{transform:translateY(1px)}
+
+/* ---------- 删除 ---------- */
+.mu-del{
+  flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;
+  border-radius:50%;color:#c0b5a2;font-size:17px;line-height:1;cursor:pointer;
+  font-family:system-ui,sans-serif;
+}
+.mu-del:hover{background:rgba(194,96,79,.12);color:#c2604f}
+
+/* ---------- 无封面占位 ---------- */
+.mu-cov-ph,.mu-bar-cov.mu-cov-ph{
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#f0e9da,#e2d8c4);
+  color:#b3a794;
+}
+.mu-cov-ph{
+  font-size:16px;font-family:Georgia,serif;
+  box-shadow:0 2px 6px -4px rgba(0,0,0,.35) inset;
+}
+.mu-bar-cov.mu-cov-ph{font-size:15px}
+/* 本地歌没有封面：转盘里放音符。中心那个"唱片孔"要关掉，
+   否则二十几像素的白圆正好压在音符上，整个圆盘看起来是空的。 */
+.mu-disc.no-img::after{display:none}
+.mu-disc-ph{
+  width:100%;height:100%;display:grid;place-items:center;
+  font-size:56px;color:#a89a80;font-family:Georgia,serif;
+  background:
+    radial-gradient(circle at 34% 26%,#fbf6ea,#e8dcc6 62%,#d9cab0 100%);
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- 空态 ---------- */
+.ml-empty{
+  display:flex;flex-direction:column;align-items:center;
+  padding:34px 20px 32px;border-radius:16px;
+  border:1px dashed rgba(208,197,177,.95);
+  background:linear-gradient(170deg,rgba(255,255,255,.6),rgba(248,244,234,.5));
+  text-align:center;
+}
+.ml-empty-ico{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#eef1e8,#dfe6da);color:#7f9a85;
+  font-size:26px;font-family:Georgia,serif;
+  box-shadow:0 6px 16px -10px rgba(74,107,82,.9);
+}
+.ml-empty-t{
+  margin:13px 0 0;font-family:var(--serif,Georgia),serif;font-size:15.5px;color:var(--ink,#33302a);
+}
+.ml-empty-s{
+  margin:7px 0 0;font-size:12px;line-height:1.9;color:var(--ink3,#8c8477);max-width:25em;
+}
+.ml-empty-s b{color:var(--ink2,#6b6357);font-weight:600}
+.ml-empty-btn{
+  margin-top:16px;height:36px;padding:0 22px;border-radius:999px;border:0;
+  background:#4a6b52;color:#fff;font-size:13px;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 16px -10px rgba(74,107,82,1);
+}
+.ml-empty-btn:hover{background:#3f5c46}
+
+/* ---------- 深色 ---------- */
+html[data-theme="dark"] .mu-tab{
+  background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#9c9488;
+}
+html[data-theme="dark"] .mu-tab.on{
+  background:#5b8f6a;border-color:#5b8f6a;color:#101410;
+}
+html[data-theme="dark"] .ml-add{background:#5b8f6a;color:#10140f}
+html[data-theme="dark"] .ml-add:hover{background:#6a9e78}
+html[data-theme="dark"] .mu-del{color:#6d665c}
+html[data-theme="dark"] .mu-del:hover{background:rgba(194,96,79,.18);color:#d98b7b}
+html[data-theme="dark"] .mu-cov-ph{
+  background:linear-gradient(145deg,#3a3630,#2c2925);color:#7a7264;
+}
+html[data-theme="dark"] .mu-disc-ph{
+  background:radial-gradient(circle at 34% 28%,#3a3630,#2a2723 70%);color:#6f6759;
+}
+html[data-theme="dark"] .ml-empty{
+  border-color:rgba(255,255,255,.12);
+  background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+}
+html[data-theme="dark"] .ml-empty-ico{
+  background:linear-gradient(145deg,#33453a,#28362e);color:#88a892;
+}
+html[data-theme="dark"] .ml-empty-t{color:#eae4da}
+html[data-theme="dark"] .ml-empty-btn{background:#5b8f6a;color:#10140f}

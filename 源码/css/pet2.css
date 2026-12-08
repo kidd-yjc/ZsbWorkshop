@@ -1,0 +1,217 @@
+/* 升本工坊 v3.12.0 · 小岸扩容样式
+   ------------------------------------------------------------------
+   配饰能对齐的关键：.p2-dress / .p2-heroimg 都是固定 3:4 的框，
+   不管里面放 900×1200 的服装图还是 306×900 的老形态图，
+   object-fit:contain 都让图「高度撑满、水平居中」，
+   所以脸和脖子在框里的纵向百分比是稳定的，配饰按百分比摆就不会飘。
+   颜色全部走全局变量，深色模式自动跟着走，不另写一套。 */
+
+/* ---------- 立绘框（房间里） ---------- */
+.p2-dress{
+  position:absolute;right:15%;bottom:3%;height:58%;aspect-ratio:3/4;z-index:3;
+  filter:drop-shadow(0 14px 22px rgba(90,74,60,.18));
+  transform-origin:50% 100%;
+  animation:petBreath 4.6s ease-in-out infinite;
+}
+.p2-dress.f1{height:34%;right:19%;bottom:4%}
+.p2-dress.f2{height:56%;right:14%;bottom:3%}
+.p2-dress.f3{height:59%;right:13%;bottom:3%}
+.p2-dress.bounce{animation:petBounce .72s ease}
+.p2-dress>img.p2-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+body.reduce-motion .p2-dress{animation:none!important}
+
+/* 配饰全部按「内容中心」定位：left/top 给的是配饰图形的中心点，
+   素材统一是 600×600 画布、内容居中，所以 top:43% 就是「图形中心落在立绘框 43% 高处」 */
+.p2-acc{position:absolute;left:50%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(70,56,44,.18))}
+.p2-acc-scarf{top:56%;width:61%;transform:translate(-50%,-50%) scaleY(.70)}
+.p2-acc-glasses{top:32.2%;left:50.3%;width:43%;transform:translate(-50%,-50%) rotate(-14.5deg)}
+.p2-acc-phone{top:33%;left:47%;width:58%;transform:translate(-50%,-50%) scaleY(.72)}
+.p2-acc-pin{top:16%;left:62%;width:18%;transform:translate(-50%,-50%) rotate(-10deg)}
+.p2-acc-cap{top:20%;width:50%}
+
+/* ---------- 立绘框（成长页 hero） ---------- */
+.p2-heroimg{
+  position:relative;z-index:1;height:340px;width:auto;aspect-ratio:3/4;max-width:100%;
+  margin:0 auto;
+}
+.p2-heroimg>img.p2-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(0 20px 26px rgba(90,74,60,.18))}
+
+/* ---------- 房间摆件：低对比的软色块，像水彩里晕开的一角 ---------- */
+.p2-gift{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2;
+  filter:blur(.6px);opacity:.9}
+.p2-gift-lamp{width:16%;height:16%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,226,160,.85),rgba(255,214,140,0) 72%)}
+.p2-gift-lamp::after{content:"";position:absolute;left:44%;top:52%;width:12%;height:52%;
+  background:rgba(96,72,52,.5);border-radius:2px}
+.p2-gift-plant{width:9%;height:12%;border-radius:60% 40% 55% 45%;
+  background:radial-gradient(closest-side,rgba(96,138,96,.75),rgba(96,138,96,0) 78%)}
+.p2-gift-blanket{width:22%;height:8%;border-radius:8px;
+  background:linear-gradient(135deg,rgba(198,176,150,.8),rgba(214,196,172,.55))}
+.p2-gift-cup{width:5%;height:7%;border-radius:2px 2px 4px 4px;
+  background:linear-gradient(to right,rgba(232,226,214,.9),rgba(206,198,184,.75))}
+.p2-gift-poster{width:13%;height:16%;border-radius:2px;
+  background:repeating-linear-gradient(to bottom,#fdfaf0 0 3px,#efe6d2 3px 4px);
+  box-shadow:0 1px 3px rgba(60,48,38,.18)}
+.p2-gift-guitar{width:20%;height:22%;border-radius:46% 46% 40% 40%;
+  background:radial-gradient(closest-side,rgba(166,120,72,.7),rgba(166,120,72,0) 76%)}
+html[data-theme="dark"] .p2-gift{opacity:.75}
+
+/* ---------- 通用小件 ---------- */
+.p2-ev{
+  margin:0 0 14px;padding:13px 15px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.p2-ev-t{margin:0;flex:1 1 220px;font-size:14px;line-height:1.7;color:var(--ink)}
+
+.p2-btn{
+  appearance:none;cursor:pointer;font:inherit;font-size:13px;
+  padding:8px 14px;border-radius:10px;
+  background:var(--accent,#c9873f);color:#fff;border:1px solid transparent;
+  transition:filter .18s ease;
+}
+.p2-btn:hover{filter:brightness(1.06)}
+.p2-btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+.p2-btn.ghost.on{background:var(--accent,#c9873f);color:#fff;border-color:transparent}
+.p2-btn.on{background:var(--accent,#c9873f);color:#fff}
+
+.p2-say{margin:8px 0 12px;font-size:14px;line-height:1.9;color:var(--ink);
+  padding-left:12px;border-left:3px solid rgba(201,135,63,.45)}
+.p2-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.p2-q{margin:6px 0 12px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+
+.p2-opts{display:flex;gap:8px;flex-wrap:wrap}
+.p2-opts.col{flex-direction:column}
+.p2-opt{
+  appearance:none;cursor:pointer;font:inherit;font-size:13.5px;
+  padding:9px 14px;border-radius:10px;text-align:left;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);
+  transition:border-color .18s ease,transform .12s ease;
+}
+.p2-opt:hover{border-color:var(--accent,#c9873f);transform:translateY(-1px)}
+.p2-opt:active{transform:translateY(0)}
+/* v3.13.0：答完原地标出对错，不整页重绘 */
+.p2-opt:disabled{cursor:default;transform:none}
+.p2-opt.ok{border-color:#4f8f5f;background:rgba(79,143,95,.12);color:#2f6b3f;font-weight:600}
+.p2-opt.bad{border-color:#b46a6a;background:rgba(180,106,106,.12);color:#8d4343}
+.p2-note.p2-ok{color:#3d7a4d}
+.p2-note.p2-bad{color:#9a5a5a}
+
+/* 聊两句：最近三轮不重绘整页，直接追加在上面 */
+.p2-trail{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:0 0 12px;
+  border-bottom:1px dashed var(--line)}
+.p2-trow{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:11px;
+  background:var(--soft,rgba(0,0,0,.035))}
+.p2-tq{font-size:11.5px;color:var(--ink3,#9a9a92)}
+.p2-ta{font-size:12px;color:var(--ink2)}
+.p2-trow i{font-style:normal;font-size:13px;line-height:1.7;color:var(--ink)}
+
+.p2-kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.p2-kv span{font-size:12px;padding:4px 10px;border-radius:999px;
+  background:var(--soft,rgba(0,0,0,.04));color:var(--ink2)}
+
+/* ---------- 日记 / 回忆 ---------- */
+.p2-dlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.p2-dlist li{display:flex;flex-wrap:wrap;gap:6px 10px;padding:11px 13px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line)}
+.p2-dlist b{flex:none;font-size:12px;color:var(--ink);letter-spacing:.06em;font-weight:700}
+.p2-dlist em{flex:1 1 auto;font-style:normal;font-size:11px;color:var(--ink3,#9a9a92);text-align:right}
+.p2-dlist span{flex:1 1 100%;font-size:13px;line-height:1.75;color:var(--ink)}
+
+.p2-memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.p2-mcard{padding:12px 13px;border-radius:13px;border:1px dashed var(--line);background:transparent}
+.p2-mcard.on{border-style:solid;background:var(--card)}
+.p2-mcard b{display:block;font-size:13px;color:var(--ink)}
+.p2-mcard em{display:block;font-style:normal;font-size:11px;color:var(--ink2);margin:3px 0 6px}
+.p2-mcard p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+
+/* ---------- 衣橱：场景 ---------- */
+.p2-bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px;margin-bottom:12px}
+.p2-bg{
+  appearance:none;cursor:pointer;font:inherit;padding:0;overflow:hidden;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;
+  transition:border-color .18s ease,transform .14s ease;
+}
+.p2-bg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.p2-bg b{display:block;font-size:12px;padding:7px 9px 0;color:var(--ink)}
+.p2-bg em{display:block;font-style:normal;font-size:10.5px;padding:2px 9px 8px;color:var(--ink2)}
+.p2-bg.on{border-color:var(--accent,#c9873f);box-shadow:0 0 0 2px rgba(201,135,63,.18)}
+.p2-bg.lock img{filter:grayscale(.55) brightness(.86)}
+.p2-bg:hover{transform:translateY(-2px)}
+
+/* ---------- 衣橱：服装 ---------- */
+.p2-wears{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;margin-bottom:12px}
+.p2-wear{
+  appearance:none;cursor:pointer;font:inherit;padding:8px 6px 9px;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;
+  transition:border-color .18s ease,transform .14s ease;
+}
+.p2-wear img{display:block;width:100%;height:96px;object-fit:contain}
+.p2-wear b{display:block;font-size:12px;color:var(--ink);margin-top:4px}
+.p2-wear em{display:block;font-style:normal;font-size:10.5px;color:var(--ink2);margin-top:2px}
+.p2-wear.on{border-color:var(--accent,#c9873f);box-shadow:0 0 0 2px rgba(201,135,63,.18)}
+.p2-wear.lock img{filter:grayscale(.6) opacity(.55)}
+.p2-wear:hover{transform:translateY(-2px)}
+
+/* ---------- 衣橱：配饰 ---------- */
+.p2-accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}
+.p2-accb{
+  appearance:none;cursor:pointer;font:inherit;padding:7px 5px 9px;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;
+}
+.p2-accb img{display:block;width:100%;height:68px;object-fit:contain}
+.p2-accb b{display:block;font-size:11.5px;color:var(--ink);margin-top:3px}
+.p2-accb em{display:block;font-style:normal;font-size:10px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.p2-accb.on{border-color:var(--accent,#c9873f);box-shadow:0 0 0 2px rgba(201,135,63,.16)}
+.p2-accb.lock img{filter:grayscale(.7) opacity(.45)}
+
+/* ---------- 衣橱：摆件 ---------- */
+.p2-gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px}
+.p2-giftb{
+  appearance:none;cursor:pointer;font:inherit;text-align:left;padding:10px 11px;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);
+}
+.p2-giftb b{display:block;font-size:12.5px;color:var(--ink)}
+.p2-giftb em{display:block;font-style:normal;font-size:11px;color:var(--ink2);margin:2px 0 4px}
+.p2-giftb span{display:block;font-size:10.5px;line-height:1.6;color:var(--ink2);opacity:.85}
+.p2-giftb.on{border-color:var(--accent,#c9873f)}
+
+/* ---------- 记忆输入 ---------- */
+.p2-memobox{display:flex;gap:8px;margin-bottom:10px}
+.p2-in{
+  flex:1 1 auto;min-width:0;font:inherit;font-size:13px;padding:9px 12px;
+  border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+}
+.p2-in:focus{outline:none;border-color:var(--accent,#c9873f)}
+.p2-memolist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.p2-memolist li{display:flex;gap:10px;align-items:center;padding:9px 12px;
+  border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.p2-memolist span{flex:1 1 auto;font-size:13px;color:var(--ink)}
+.p2-x{appearance:none;cursor:pointer;font:inherit;font-size:11px;padding:3px 9px;
+  border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink2)}
+
+/* ---------- 晚安条 ---------- */
+.p2-night{
+  margin:0 0 14px;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(140deg,rgba(74,78,110,.16),rgba(120,104,140,.1));
+  border:1px solid var(--line);
+}
+.p2-night p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink)}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:430px){
+  /* 动作从 5 个加到 8 个，一行挤不下，改成四四两排 */
+  .pa-bar{flex-wrap:wrap!important;gap:6px!important}
+  .pa-btn{flex:1 1 calc(25% - 6px)!important}
+  /* 小岸的 tab 从 4 个变 6 个，原来那点内边距会把「消息」挤出去 */
+  .pet-tab{flex:1 1 0!important;min-width:0;padding:8px 2px!important;font-size:12.5px!important}
+  .p2-heroimg{height:300px}
+  .p2-wear img{height:80px}
+  .p2-accb img{height:58px}
+  .p2-bgs{grid-template-columns:repeat(2,1fr)}
+  .p2-memo{grid-template-columns:1fr}
+  .p2-dress.f2{height:54%}
+  .p2-dress.f3{height:57%}
+}
